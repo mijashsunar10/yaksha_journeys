@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Yaksha Journeys brand palette, sampled from public/logo.png */
+:root {
+  --background: #ffffff;
+  --foreground: #1c1730;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Royal purple: "Yaksha" wordmark and the Y */
+  --color-brand-purple: #5a1f8c;
+  --color-brand-purple-light: #7404ae;
+  --color-brand-purple-dark: #3f1666;
+
+  /* Royal blue: "Journeys" wordmark and the J */
+  --color-brand-blue: #0e43ab;
+  --color-brand-blue-light: #0254b7;
+  --color-brand-blue-dark: #0a2f78;
+
+  /* Gold: divider ornament and J accent */
+  --color-brand-gold: #c78a17;
+  --color-brand-gold-light: #f9bf2d;
+
+  /* Slate blue: tagline text */
+  --color-brand-slate: #4a5d95;
+
+  /* Deep night purple for dark sections */
+  --color-brand-ink: #140b24;
+  --color-brand-mist: #f6f3fb;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scroll-dot: scroll-dot 1.8s ease-in-out infinite;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--tw-rotate, 0)); }
+    50% { transform: translateY(-10px) rotate(var(--tw-rotate, 0)); }
+  }
+  @keyframes scroll-dot {
+    0% { transform: translateY(0); opacity: 1; }
+    80% { transform: translateY(14px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes ping-slow {
+    75%, 100% { transform: scale(1.8); opacity: 0; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+/* Hero photo slideshow: cross-fade + slow Ken Burns moves */
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes kb-in-left {
+  from { transform: scale(1.04) translate3d(1.5%, 0, 0); }
+  to { transform: scale(1.18) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes kb-in-right {
+  from { transform: scale(1.04) translate3d(-1.5%, 0, 0); }
+  to { transform: scale(1.18) translate3d(1.5%, -1%, 0); }
+}
+@keyframes kb-in-up {
+  from { transform: scale(1.05) translate3d(0, 1.5%, 0); }
+  to { transform: scale(1.17) translate3d(0, -1.5%, 0); }
+}
+@keyframes kb-out-left {
+  from { transform: scale(1.2) translate3d(1.5%, -1%, 0); }
+  to { transform: scale(1.05) translate3d(-1%, 0, 0); }
+}
+@keyframes kb-out-right {
+  from { transform: scale(1.2) translate3d(-1.5%, -1%, 0); }
+  to { transform: scale(1.05) translate3d(1%, 0, 0); }
+}
+@keyframes progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Gold gradient text used for accent words in headings */
+.text-gold-gradient {
+  background: linear-gradient(100deg, #f9bf2d 0%, #ffe3a1 45%, #c78a17 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll-reveal (see components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
