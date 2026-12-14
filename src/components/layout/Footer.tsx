@@ -31,6 +31,7 @@ const columns = [
       { label: "Kailash Mansarovar Yatra", href: "/kailash-yatra" },
       { label: "Kailash Overland", href: "/kailash-yatra/overland" },
       { label: "Kailash Helicopter", href: "/kailash-yatra/helicopter" },
+      { label: "Plan My Trip", href: "/plan-my-trip" },
       { label: "Visa & Air Tickets", href: "/visa-flights" },
       { label: "About Us", href: "/about" },
       { label: "FAQ", href: "/faq" },

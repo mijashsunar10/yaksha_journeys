@@ -78,7 +78,7 @@ export function Navbar() {
 
             <div className="flex items-center gap-3">
               <Link
-                href="/contact"
+                href="/plan-my-trip"
                 className={`hidden items-center gap-2 rounded-full px-6 py-3 text-[0.8rem] font-bold uppercase tracking-[0.14em] transition-all duration-300 sm:inline-flex ${
                   solid
                     ? "bg-brand-purple text-white hover:bg-brand-purple-dark"
@@ -140,6 +140,13 @@ export function Navbar() {
           ))}
         </ul>
         <div className="space-y-3 px-5 pb-10">
+          <Link
+            href="/plan-my-trip"
+            onClick={() => setOpen(false)}
+            className="block rounded-full bg-brand-purple py-4 text-center font-bold text-white"
+          >
+            Plan My Trip
+          </Link>
           <Link
             href="/trekking"
             onClick={() => setOpen(false)}

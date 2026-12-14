@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import {
   LuCalendarCheck,
@@ -72,7 +72,15 @@ function NavFallback() {
   );
 }
 
-function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+function Sidebar({
+  onNavigate,
+  onLogout,
+  loggingOut,
+}: {
+  onNavigate?: () => void;
+  onLogout: () => void;
+  loggingOut: boolean;
+}) {
   return (
     <div className="flex h-full flex-col bg-brand-ink px-4 py-5">
       <Link href="/admin" className="flex items-center gap-3 px-2">
@@ -95,19 +103,40 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         >
           <LuExternalLink className="text-lg" /> View website
         </Link>
-        <Link
-          href="/admin/login"
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white"
+        <button
+          type="button"
+          onClick={onLogout}
+          disabled={loggingOut}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-white/60 hover:bg-white/5 hover:text-white disabled:opacity-50"
         >
-          <LuLogOut className="text-lg" /> Log out
-        </Link>
+          <LuLogOut className="text-lg" /> {loggingOut ? "Logging out…" : "Log out"}
+        </button>
       </div>
     </div>
   );
 }
 
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({
+  children,
+  admin,
+}: {
+  children: ReactNode;
+  admin: { name: string; email: string; role: string };
+}) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await fetch("/api/admin/auth/logout", { method: "POST" });
+    } finally {
+      setOpen(false);
+      router.push("/admin/login");
+      router.refresh();
+    }
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -115,11 +144,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const initial = (admin.name || admin.email || "A").charAt(0).toUpperCase();
+
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">
-        <Sidebar />
+        <Sidebar onLogout={handleLogout} loggingOut={loggingOut} />
       </aside>
 
       {/* Mobile drawer */}
@@ -127,7 +158,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 left-0 w-72">
-            <Sidebar onNavigate={() => setOpen(false)} />
+            <Sidebar onNavigate={() => setOpen(false)} onLogout={handleLogout} loggingOut={loggingOut} />
           </aside>
         </div>
       )}
@@ -142,13 +173,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
           >
             {open ? <LuX /> : <LuMenu />}
           </button>
-          <p className="hidden text-sm text-slate-500 lg:block">Welcome back 👋</p>
+          <p className="hidden text-sm text-slate-500 lg:block">Welcome back, {admin.name} 👋</p>
           <div className="flex items-center gap-3">
             <span className="hidden text-right text-sm sm:block">
-              <span className="block font-semibold text-slate-800">Admin</span>
-              <span className="block text-xs text-slate-500">admin@yakshajourneys.com</span>
+              <span className="block font-semibold text-slate-800">{admin.name}</span>
+              <span className="block text-xs text-slate-500">{admin.email}</span>
             </span>
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-purple font-bold text-white">A</span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-purple font-bold text-white">{initial}</span>
           </div>
         </header>
         <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">{children}</main>
