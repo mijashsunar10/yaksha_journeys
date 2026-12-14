@@ -122,6 +122,7 @@ model Enquiry {
   dates      String?
   travellers Int?
   message    String?
+  notes      String?
   source     String        @default("Website form")
   status     EnquiryStatus @default(new)
   createdAt  DateTime      @default(now())

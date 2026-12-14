@@ -93,6 +93,9 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
   const [contact, setContact] = useState("");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [refCode, setRefCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   const activeJourney = journeys.find((j) => j.key === journey)!;
@@ -156,10 +159,49 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
       .filter(Boolean)
       .join("\n");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    window.open(whatsappLink(buildBrief()), "_blank", "noopener");
-    setSubmitted(true);
+    setError(null);
+    setSubmitting(true);
+
+    const trimmedContact = contact.trim();
+    const isEmail = trimmedContact.includes("@");
+
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: isEmail ? trimmedContact : undefined,
+          phone: isEmail ? undefined : trimmedContact,
+          interests: [activeJourney.title, ...extras],
+          trip: `${activeJourney.title} — ${region} (${activeDuration.label}, ${style})`,
+          dates: season,
+          travellers,
+          message: buildBrief(),
+          source: "Website form",
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        enquiry?: { code: string };
+        error?: string;
+      };
+
+      if (!res.ok) {
+        setError(data.error || "Could not submit your trip plan. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      setRefCode(data.enquiry?.code ?? null);
+      setSubmitted(true);
+    } catch {
+      setError("Network error. Please try again or reach us on WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const copyBrief = async () => {
@@ -180,9 +222,14 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
             <LuCircleCheck />
           </span>
           <h2 className="mt-5 font-display text-3xl font-bold text-brand-ink sm:text-4xl">We&apos;ve got your plan!</h2>
+          {refCode && (
+            <p className="mt-2 inline-block rounded-full bg-brand-mist px-3.5 py-1 text-xs font-bold tracking-wider text-brand-purple">
+              Reference: {refCode}
+            </p>
+          )}
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-600">
-            Your trip details opened in WhatsApp — just hit send and our Kathmandu team will reply within 24 hours with a
-            free custom itinerary.
+            Your custom trip plan has been saved for our Kathmandu team — we&apos;ll reply within 24 hours with a free
+            itinerary. You can also message us directly on WhatsApp below.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a
@@ -401,18 +448,27 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
               />
             </div>
 
+            {error && (
+              <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <button
                 type="submit"
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:brightness-105"
+                disabled={submitting}
+                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-purple to-brand-purple-light px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:from-brand-purple-dark hover:to-brand-purple disabled:opacity-60"
               >
-                <FaWhatsapp className="text-xl" /> Send Plan on WhatsApp
+                <LuSparkles className="text-base" /> {submitting ? "Saving your plan…" : "Submit Trip Plan"}
               </button>
               <a
-                href={`mailto:${site.email}?subject=${encodeURIComponent(`Trip Plan: ${activeJourney.title} (${region})`)}&body=${encodeURIComponent(buildBrief())}`}
-                className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-purple to-brand-purple-light px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:from-brand-purple-dark hover:to-brand-purple"
+                href={whatsappLink(buildBrief())}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:brightness-105"
               >
-                <LuMail className="text-base" /> Send by Email
+                <FaWhatsapp className="text-xl" /> WhatsApp
               </a>
             </div>
             <p className="mt-3 text-center text-xs text-slate-400">

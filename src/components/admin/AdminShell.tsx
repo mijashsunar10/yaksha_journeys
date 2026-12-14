@@ -17,13 +17,10 @@ import {
   LuSettings,
   LuX,
 } from "react-icons/lu";
-import { enquiries } from "@/data/admin";
-
-const newEnquiries = enquiries.filter((e) => e.status === "new").length;
 
 const nav = [
   { href: "/admin", label: "Overview", icon: LuLayoutDashboard },
-  { href: "/admin/enquiries", label: "Enquiries", icon: LuInbox, badge: newEnquiries },
+  { href: "/admin/enquiries", label: "Enquiries", icon: LuInbox, showNewBadge: true },
   { href: "/admin/bookings", label: "Bookings", icon: LuCalendarCheck },
   { href: "/admin/packages", label: "Packages", icon: LuMountainSnow },
   { href: "/admin/collections", label: "Collections", icon: LuFolderTree },
@@ -31,12 +28,19 @@ const nav = [
   { href: "/admin/settings", label: "Settings", icon: LuSettings },
 ];
 
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+function NavLinks({
+  onNavigate,
+  newEnquiriesCount,
+}: {
+  onNavigate?: () => void;
+  newEnquiriesCount: number;
+}) {
   const pathname = usePathname();
   return (
     <ul className="space-y-1">
-      {nav.map(({ href, label, icon: Icon, badge }) => {
+      {nav.map(({ href, label, icon: Icon, showNewBadge }) => {
         const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+        const badge = showNewBadge ? newEnquiriesCount : 0;
         return (
           <li key={href}>
             <Link
@@ -48,7 +52,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             >
               <Icon className={`text-lg ${active ? "text-brand-gold-light" : ""}`} />
               <span className="flex-1">{label}</span>
-              {badge ? (
+              {badge > 0 ? (
                 <span className="rounded-full bg-brand-gold-light px-2 py-0.5 text-[0.65rem] font-bold text-brand-ink">{badge}</span>
               ) : null}
             </Link>
@@ -76,10 +80,12 @@ function Sidebar({
   onNavigate,
   onLogout,
   loggingOut,
+  newEnquiriesCount,
 }: {
   onNavigate?: () => void;
   onLogout: () => void;
   loggingOut: boolean;
+  newEnquiriesCount: number;
 }) {
   return (
     <div className="flex h-full flex-col bg-brand-ink px-4 py-5">
@@ -92,7 +98,7 @@ function Sidebar({
       </Link>
       <nav aria-label="Admin" className="mt-8 flex-1">
         <Suspense fallback={<NavFallback />}>
-          <NavLinks onNavigate={onNavigate} />
+          <NavLinks onNavigate={onNavigate} newEnquiriesCount={newEnquiriesCount} />
         </Suspense>
       </nav>
       <div className="space-y-1 border-t border-white/10 pt-4">
@@ -119,9 +125,11 @@ function Sidebar({
 export function AdminShell({
   children,
   admin,
+  newEnquiriesCount,
 }: {
   children: ReactNode;
   admin: { name: string; email: string; role: string };
+  newEnquiriesCount: number;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -150,7 +158,7 @@ export function AdminShell({
     <div className="min-h-screen bg-slate-50">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">
-        <Sidebar onLogout={handleLogout} loggingOut={loggingOut} />
+        <Sidebar onLogout={handleLogout} loggingOut={loggingOut} newEnquiriesCount={newEnquiriesCount} />
       </aside>
 
       {/* Mobile drawer */}
@@ -158,7 +166,12 @@ export function AdminShell({
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 left-0 w-72">
-            <Sidebar onNavigate={() => setOpen(false)} onLogout={handleLogout} loggingOut={loggingOut} />
+            <Sidebar
+              onNavigate={() => setOpen(false)}
+              onLogout={handleLogout}
+              loggingOut={loggingOut}
+              newEnquiriesCount={newEnquiriesCount}
+            />
           </aside>
         </div>
       )}

@@ -1,10 +1,19 @@
 import { Suspense, type ReactNode } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { requireAdminSession } from "@/lib/auth";
+import { prisma } from "@/lib/db";
 
 async function AuthenticatedAdminShell({ children }: { children: ReactNode }) {
-  const admin = await requireAdminSession();
-  return <AdminShell admin={admin}>{children}</AdminShell>;
+  const [admin, newEnquiriesCount] = await Promise.all([
+    requireAdminSession(),
+    prisma.enquiry.count({ where: { status: "new" } }),
+  ]);
+
+  return (
+    <AdminShell admin={admin} newEnquiriesCount={newEnquiriesCount}>
+      {children}
+    </AdminShell>
+  );
 }
 
 export default function AdminPanelLayout({ children }: { children: ReactNode }) {

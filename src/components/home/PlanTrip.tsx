@@ -12,28 +12,78 @@ const inputClass =
   "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-[0.95rem] text-brand-ink outline-none transition-all placeholder:text-slate-400 focus:border-brand-purple focus:ring-4 focus:ring-brand-purple/10";
 
 /**
- * Enquiry form. There is no backend yet, so it opens WhatsApp with the
- * details filled in. TODO: post to /api/enquiry once the backend exists.
+ * Public enquiry form used on the Home and Contact pages.
+ * Saves enquiries directly to PostgreSQL via POST /api/enquiries.
  */
 export function PlanTrip() {
   const [picked, setPicked] = useState<string[]>(["Trekking"]);
   const [sent, setSent] = useState(false);
+  const [refCode, setRefCode] = useState<string | null>(null);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const lines = [
-      "Hi Yaksha Journeys! I'd like to plan a trip.",
-      `Name: ${f.get("name")}`,
-      `Email: ${f.get("email")}`,
-      f.get("country") && `Country: ${f.get("country")}`,
-      picked.length && `Interested in: ${picked.join(", ")}`,
-      f.get("dates") && `Travel dates: ${f.get("dates")}`,
-      f.get("travellers") && `Travellers: ${f.get("travellers")}`,
-      f.get("message") && `Message: ${f.get("message")}`,
-    ].filter(Boolean);
-    window.open(whatsappLink(lines.join("\n")), "_blank", "noopener");
-    setSent(true);
+    setError(null);
+    setSubmitting(true);
+
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const name = String(f.get("name") ?? "").trim();
+    const email = String(f.get("email") ?? "").trim();
+    const country = String(f.get("country") ?? "").trim();
+    const dates = String(f.get("dates") ?? "").trim();
+    const travellersRaw = String(f.get("travellers") ?? "").trim();
+    const message = String(f.get("message") ?? "").trim();
+
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          country: country || undefined,
+          interests: picked,
+          dates: dates || undefined,
+          travellers: travellersRaw ? Number.parseInt(travellersRaw, 10) : undefined,
+          message: message || undefined,
+          source: "Website form",
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        enquiry?: { code: string };
+        error?: string;
+      };
+
+      if (!res.ok) {
+        setError(data.error || "Could not send your enquiry. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      const lines = [
+        `Hi Yaksha Journeys! I just submitted enquiry ${data.enquiry?.code ?? ""}.`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        country && `Country: ${country}`,
+        picked.length && `Interested in: ${picked.join(", ")}`,
+        dates && `Travel dates: ${dates}`,
+        travellersRaw && `Travellers: ${travellersRaw}`,
+        message && `Message: ${message}`,
+      ].filter(Boolean);
+
+      setRefCode(data.enquiry?.code ?? null);
+      setLastWhatsappUrl(whatsappLink(lines.join("\n")));
+      form.reset();
+      setSent(true);
+    } catch {
+      setError("Network error. Please try again or reach us on WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -82,26 +132,44 @@ export function PlanTrip() {
           <div className="rounded-[2rem] bg-white p-7 text-center shadow-2xl sm:p-10" role="status">
             <LuCircleCheck className="mx-auto text-6xl text-emerald-500" />
             <h3 className="mt-4 font-display text-3xl font-bold text-brand-ink">Thank you!</h3>
+            {refCode && (
+              <p className="mt-2 inline-block rounded-full bg-brand-mist px-3.5 py-1 text-xs font-bold tracking-wider text-brand-purple">
+                Reference: {refCode}
+              </p>
+            )}
             <p className="mx-auto mt-3 max-w-sm text-slate-600">
-              Your enquiry has opened in WhatsApp. Just press send there and our team will reply within 24 hours.
-              WhatsApp didn&apos;t open? Email us at{" "}
-              <a href={`mailto:${site.email}`} className="font-semibold text-brand-purple">
-                {site.email}
-              </a>
-              .
+              Your enquiry has been received by our Kathmandu team. A travel expert will reply within 24 hours with a
+              free custom itinerary.
             </p>
-            <button
-              type="button"
-              onClick={() => setSent(false)}
-              className="mt-6 rounded-full border border-brand-purple px-6 py-3 text-sm font-bold text-brand-purple hover:bg-brand-purple hover:text-white"
-            >
-              Send another enquiry
-            </button>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {lastWhatsappUrl && (
+                <a
+                  href={lastWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-105"
+                >
+                  <FaWhatsapp className="text-lg" /> Chat on WhatsApp
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setSent(false)}
+                className="rounded-full border border-brand-purple px-6 py-3 text-sm font-bold text-brand-purple hover:bg-brand-purple hover:text-white"
+              >
+                Send another enquiry
+              </button>
+            </div>
           </div>
         ) : (
         <form onSubmit={submit} className="rounded-[2rem] bg-white p-7 shadow-2xl sm:p-10">
           <h3 className="font-display text-2xl font-bold text-brand-ink">Get your free itinerary</h3>
           <p className="mt-1 text-sm text-slate-500">Takes under a minute. We never share your details.</p>
+          {error && (
+            <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {error}
+            </p>
+          )}
 
           <fieldset className="mt-6">
             <legend className="text-sm font-bold text-brand-ink">I&apos;m interested in</legend>
@@ -144,9 +212,10 @@ export function PlanTrip() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button
               type="submit"
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-purple to-brand-purple-light px-6 py-4 font-bold text-white shadow-lg shadow-brand-purple/30 transition-all hover:from-brand-purple-dark hover:to-brand-purple"
+              disabled={submitting}
+              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-purple to-brand-purple-light px-6 py-4 font-bold text-white shadow-lg shadow-brand-purple/30 transition-all hover:from-brand-purple-dark hover:to-brand-purple disabled:opacity-60"
             >
-              <LuSend /> Send enquiry
+              <LuSend /> {submitting ? "Sending…" : "Send enquiry"}
             </button>
             <a
               href={whatsappLink("Hi Yaksha Journeys! I'd like to plan a trip.")}
