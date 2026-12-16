@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
 
 /**
@@ -8,6 +10,13 @@ import type { NextConfig } from "next";
  *   so those are switched off for that target.
  */
 const isStatic = process.env.STATIC_EXPORT === "1";
+
+// CloudLinux cPanel Node.js Selector symlinks ./node_modules -> ../nodevenv/<app>/<ver>/lib/node_modules.
+// Turbopack needs its root set to the parent home directory so it can resolve packages through that symlink.
+const nodeModulesPath = path.join(process.cwd(), "node_modules");
+const isSymlinkedNodeModules =
+  fs.existsSync(nodeModulesPath) && fs.lstatSync(nodeModulesPath).isSymbolicLink();
+const turbopackRoot = isSymlinkedNodeModules ? path.resolve(process.cwd(), "..") : undefined;
 
 const nextConfig: NextConfig = {
   ...(isStatic
@@ -25,6 +34,7 @@ const nextConfig: NextConfig = {
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",
   },
   turbopack: {
+    ...(turbopackRoot ? { root: turbopackRoot } : {}),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

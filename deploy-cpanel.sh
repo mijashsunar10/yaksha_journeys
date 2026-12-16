@@ -4,8 +4,8 @@ set -euo pipefail
 echo "==> Pulling latest changes from GitHub..."
 git pull origin main
 
-echo "==> Installing dependencies..."
-npm install
+echo "==> Installing dependencies (including devDependencies for build)..."
+npm install --include=dev
 
 echo "==> Generating Prisma client & running database migrations..."
 npx prisma generate
@@ -15,12 +15,19 @@ echo "==> Building Next.js standalone bundle..."
 npm run build
 
 echo "==> Copying static assets into standalone bundle..."
-rm -rf .next/standalone/public .next/standalone/.next/static
-cp -r public .next/standalone/public
-cp -r .next/static .next/standalone/.next/static
+STANDALONE_DIR=".next/standalone"
+APP_NAME="$(basename "$PWD")"
+if [ -f ".next/standalone/$APP_NAME/server.js" ]; then
+  STANDALONE_DIR=".next/standalone/$APP_NAME"
+fi
+
+rm -rf "$STANDALONE_DIR/public" "$STANDALONE_DIR/.next/static"
+mkdir -p "$STANDALONE_DIR/.next"
+cp -r public "$STANDALONE_DIR/public"
+cp -r .next/static "$STANDALONE_DIR/.next/static"
 
 echo "==> Restarting cPanel Node.js app..."
 mkdir -p tmp
 touch tmp/restart.txt
 
-echo "==> Deploy complete!"
+echo "==> Deploy complete! (Standalone dir: $STANDALONE_DIR)"
