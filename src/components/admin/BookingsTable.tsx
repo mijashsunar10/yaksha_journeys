@@ -1,57 +1,138 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
-import { LuExternalLink, LuPlus, LuSearch, LuX } from "react-icons/lu";
+import { LuExternalLink, LuPlus, LuSearch, LuTrash2, LuX } from "react-icons/lu";
 import { EmptyState, Field, StatusBadge, TableWrap, btnPrimary, btnSecondary, inputClass, td, th } from "@/components/admin/ui";
-import { formatDate, formatUsd, type Booking, type BookingStatus, type PaymentStatus } from "@/data/admin";
-import type { PackageItem } from "@/data/catalog";
+import { formatDate, formatUsd, type BookingStatus, type PaymentStatus } from "@/data/admin";
 
 const bookingStatuses: BookingStatus[] = ["pending", "confirmed", "completed", "cancelled"];
 const paymentStatuses: PaymentStatus[] = ["unpaid", "deposit", "paid", "refunded"];
 
-type TripOption = Pick<PackageItem, "slug" | "title" | "priceFrom">;
+export type AdminBooking = {
+  id: string;
+  code: string;
+  customer: string;
+  email: string;
+  phone?: string;
+  country: string;
+  trip: string;
+  tripSlug?: string;
+  startDate: string;
+  travellers: number;
+  total: number;
+  paid: number;
+  status: BookingStatus;
+  payment: PaymentStatus;
+  notes: string;
+};
 
-/** Bookings list with a "new booking" form. Local state only. TODO(backend): persist. */
-export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: TripOption[] }) {
+type TripOption = { slug: string; title: string; priceFrom: number };
+
+export function BookingsTable({ initial, trips }: { initial: AdminBooking[]; trips: TripOption[] }) {
+  const router = useRouter();
   const [items, setItems] = useState(initial);
   const [filter, setFilter] = useState<"all" | BookingStatus>("all");
   const [query, setQuery] = useState("");
   const [adding, setAdding] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [busyId, setBusyId] = useState<string | null>(null);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter(
-      (b) => (filter === "all" || b.status === filter) && (!q || [b.customer, b.email, b.trip, b.id].some((v) => v.toLowerCase().includes(q))),
+      (b) =>
+        (filter === "all" || b.status === filter) &&
+        (!q || [b.customer, b.email, b.trip, b.code, b.country].some((v) => v.toLowerCase().includes(q))),
     );
   }, [items, filter, query]);
 
-  const patch = (id: string, change: Partial<Booking>) => setItems((list) => list.map((b) => (b.id === id ? { ...b, ...change } : b)));
+  const patch = async (id: string, change: Partial<Pick<AdminBooking, "status" | "payment" | "paid">>) => {
+    const prev = items;
+    setItems((list) => list.map((b) => (b.id === id ? { ...b, ...change } : b)));
+    setBusyId(id);
+    try {
+      const res = await fetch(`/api/admin/bookings/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(change),
+      });
+      if (!res.ok) throw new Error("Failed");
+      router.refresh();
+    } catch {
+      setItems(prev);
+      alert("Could not update booking. Please try again.");
+    } finally {
+      setBusyId(null);
+    }
+  };
 
-  const add = (e: FormEvent<HTMLFormElement>) => {
+  const remove = async (b: AdminBooking) => {
+    if (!confirm(`Delete booking ${b.code} (${b.customer})?`)) return;
+    const prev = items;
+    setItems((list) => list.filter((x) => x.id !== b.id));
+    try {
+      const res = await fetch(`/api/admin/bookings/${b.id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Failed");
+      router.refresh();
+    } catch {
+      setItems(prev);
+      alert("Could not delete booking. Please try again.");
+    }
+  };
+
+  const add = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSaving(true);
+    setError("");
     const f = new FormData(e.currentTarget);
-    const trip = trips.find((t) => t.slug === f.get("trip"))!;
+    const tripSlug = String(f.get("trip") || "");
+    const trip = trips.find((t) => t.slug === tripSlug);
     const travellers = Number(f.get("travellers")) || 1;
-    const nextId = `BK-${2032 + items.length - initial.length}`;
-    setItems((list) => [
-      {
-        id: nextId,
-        customer: String(f.get("customer")),
-        email: String(f.get("email")),
-        country: String(f.get("country") || "–"),
-        trip: trip.title,
-        tripSlug: trip.slug,
-        startDate: String(f.get("startDate")),
-        travellers,
-        total: Number(f.get("total")) || trip.priceFrom * travellers,
-        paid: 0,
-        status: "pending",
-        payment: "unpaid",
-      },
-      ...list,
-    ]);
-    setAdding(false);
+    const totalRaw = String(f.get("total") || "").trim();
+    const paidRaw = String(f.get("paid") || "").trim();
+
+    try {
+      const res = await fetch("/api/admin/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: String(f.get("customer") || ""),
+          email: String(f.get("email") || ""),
+          phone: String(f.get("phone") || ""),
+          country: String(f.get("country") || ""),
+          tripSlug: trip?.slug ?? null,
+          trip: trip?.title ?? String(f.get("trip") || ""),
+          startDate: String(f.get("startDate") || ""),
+          travellers,
+          total: totalRaw ? Number(totalRaw) : undefined,
+          paid: paidRaw ? Number(paidRaw) : 0,
+        }),
+      });
+      const data = (await res.json()) as { booking?: AdminBooking; error?: string };
+      if (!res.ok || !data.booking) {
+        setError(data.error || "Could not create booking.");
+        return;
+      }
+
+      setItems((list) => [
+        {
+          ...data.booking!,
+          phone: data.booking!.phone ?? undefined,
+          tripSlug: data.booking!.tripSlug ?? undefined,
+          notes: data.booking!.notes ?? "",
+        },
+        ...list,
+      ]);
+      setAdding(false);
+      router.refresh();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -76,7 +157,14 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
             <LuSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search bookings…" className={`${inputClass} pl-10`} />
           </label>
-          <button type="button" onClick={() => setAdding(true)} className={btnPrimary}>
+          <button
+            type="button"
+            onClick={() => {
+              setError("");
+              setAdding(true);
+            }}
+            className={btnPrimary}
+          >
             <LuPlus /> New
           </button>
         </div>
@@ -92,6 +180,7 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
             <th className={th}>Paid / Total</th>
             <th className={th}>Payment</th>
             <th className={th}>Status</th>
+            <th className={`${th} text-right`}>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -100,13 +189,17 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
               <td className={td}>
                 <p className="font-semibold text-slate-800">{b.customer}</p>
                 <p className="text-xs text-slate-500">
-                  {b.id} · {b.country}
+                  {b.code} · {b.country}
                 </p>
               </td>
               <td className={td}>
-                <Link href={`/trips/${b.tripSlug}`} target="_blank" className="inline-flex items-center gap-1 hover:text-brand-purple">
-                  {b.trip} <LuExternalLink className="text-xs" />
-                </Link>
+                {b.tripSlug ? (
+                  <Link href={`/trips/${b.tripSlug}`} target="_blank" className="inline-flex items-center gap-1 hover:text-brand-purple">
+                    {b.trip} <LuExternalLink className="text-xs" />
+                  </Link>
+                ) : (
+                  <span>{b.trip}</span>
+                )}
               </td>
               <td className={`${td} whitespace-nowrap`}>{formatDate(b.startDate)}</td>
               <td className={td}>{b.travellers}</td>
@@ -114,15 +207,23 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
                 <span className="font-semibold text-slate-800">{formatUsd(b.paid)}</span>
                 <span className="text-slate-400"> / {formatUsd(b.total)}</span>
                 <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full bg-emerald-500" style={{ width: `${Math.min(100, (b.paid / b.total) * 100)}%` }} />
+                  <div
+                    className="h-full bg-emerald-500"
+                    style={{ width: `${b.total > 0 ? Math.min(100, (b.paid / b.total) * 100) : 0}%` }}
+                  />
                 </div>
               </td>
               <td className={td}>
                 <select
                   value={b.payment}
-                  onChange={(e) => patch(b.id, { payment: e.target.value as PaymentStatus })}
+                  disabled={busyId === b.id}
+                  onChange={(e) => {
+                    const nextPayment = e.target.value as PaymentStatus;
+                    const nextPaid = nextPayment === "paid" ? b.total : nextPayment === "unpaid" ? 0 : b.paid;
+                    patch(b.id, { payment: nextPayment, paid: nextPaid });
+                  }}
                   aria-label="Payment status"
-                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold capitalize"
+                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold capitalize disabled:opacity-50"
                 >
                   {paymentStatuses.map((s) => (
                     <option key={s}>{s}</option>
@@ -132,9 +233,10 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
               <td className={td}>
                 <select
                   value={b.status}
+                  disabled={busyId === b.id}
                   onChange={(e) => patch(b.id, { status: e.target.value as BookingStatus })}
                   aria-label="Booking status"
-                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold capitalize"
+                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold capitalize disabled:opacity-50"
                 >
                   {bookingStatuses.map((s) => (
                     <option key={s}>{s}</option>
@@ -143,6 +245,16 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
                 <div className="mt-1">
                   <StatusBadge status={b.status} />
                 </div>
+              </td>
+              <td className={`${td} text-right`}>
+                <button
+                  type="button"
+                  onClick={() => remove(b)}
+                  title="Delete booking"
+                  className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                >
+                  <LuTrash2 />
+                </button>
               </td>
             </tr>
           ))}
@@ -160,6 +272,7 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
                 <LuX />
               </button>
             </div>
+            {error && <p className="mb-4 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Customer name *">
                 <input name="customer" required className={inputClass} />
@@ -188,13 +301,16 @@ export function BookingsTable({ initial, trips }: { initial: Booking[]; trips: T
               <Field label="Total (USD)" hint="Leave empty to use price × travellers">
                 <input name="total" type="number" min={0} className={inputClass} />
               </Field>
+              <Field label="Paid so far (USD)" className="sm:col-span-2">
+                <input name="paid" type="number" min={0} defaultValue={0} className={inputClass} />
+              </Field>
             </div>
             <div className="mt-6 flex justify-end gap-2">
               <button type="button" onClick={() => setAdding(false)} className={btnSecondary}>
                 Cancel
               </button>
-              <button type="submit" className={btnPrimary}>
-                Create booking
+              <button type="submit" disabled={saving} className={btnPrimary}>
+                {saving ? "Creating…" : "Create booking"}
               </button>
             </div>
           </form>

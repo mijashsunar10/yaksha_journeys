@@ -2,11 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { LuExternalLink, LuPencil, LuSearch, LuTrash2 } from "react-icons/lu";
-import { EmptyState, TableWrap, inputClass, td, th } from "@/components/admin/ui";
+import { EmptyState, StatusBadge, TableWrap, inputClass, td, th } from "@/components/admin/ui";
 import { formatUsd } from "@/data/admin";
 import type { CategoryKey, PackageItem } from "@/data/catalog";
+
+export type AdminPackageRow = {
+  id: string;
+  slug: string;
+  title: string;
+  category: CategoryKey;
+  regionLabel: string;
+  duration: string;
+  difficulty: PackageItem["difficulty"];
+  priceFrom: number;
+  image: string;
+  published: boolean;
+};
 
 const categories: { key: "all" | CategoryKey; label: string }[] = [
   { key: "all", label: "All" },
@@ -15,8 +29,8 @@ const categories: { key: "all" | CategoryKey; label: string }[] = [
   { key: "kailash-yatra", label: "Kailash Yatra" },
 ];
 
-/** Packages catalog list. Delete is local-only until backend CRUD is wired up. */
-export function PackagesTable({ initial }: { initial: PackageItem[] }) {
+export function PackagesTable({ initial }: { initial: AdminPackageRow[] }) {
+  const router = useRouter();
   const [items, setItems] = useState(initial);
   const [cat, setCat] = useState<"all" | CategoryKey>("all");
   const [query, setQuery] = useState("");
@@ -30,9 +44,18 @@ export function PackagesTable({ initial }: { initial: PackageItem[] }) {
     );
   }, [items, cat, query]);
 
-  const remove = (slug: string, title: string) => {
-    if (!confirm(`Delete "${title}"?`)) return;
+  const remove = async (slug: string, title: string) => {
+    if (!confirm(`Delete "${title}" permanently?`)) return;
+    const prev = items;
     setItems((list) => list.filter((p) => p.slug !== slug));
+    try {
+      const res = await fetch(`/api/admin/packages/${encodeURIComponent(slug)}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Failed");
+      router.refresh();
+    } catch {
+      setItems(prev);
+      alert("Could not delete package. Please try again.");
+    }
   };
 
   return (
@@ -69,12 +92,13 @@ export function PackagesTable({ initial }: { initial: PackageItem[] }) {
             <th className={th}>Duration</th>
             <th className={th}>Difficulty</th>
             <th className={th}>Price</th>
+            <th className={th}>Status</th>
             <th className={`${th} text-right`}>Actions</th>
           </tr>
         </thead>
         <tbody>
           {shown.map((p) => (
-            <tr key={p.slug} className="hover:bg-slate-50/60">
+            <tr key={p.id} className="hover:bg-slate-50/60">
               <td className={td}>
                 <div className="flex items-center gap-3">
                   <div className="relative h-11 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
@@ -96,6 +120,9 @@ export function PackagesTable({ initial }: { initial: PackageItem[] }) {
                 </span>
               </td>
               <td className={`${td} whitespace-nowrap font-semibold text-slate-800`}>{formatUsd(p.priceFrom)}</td>
+              <td className={td}>
+                <StatusBadge status={p.published ? "published" : "draft"} />
+              </td>
               <td className={`${td} whitespace-nowrap text-right`}>
                 <div className="inline-flex items-center gap-1">
                   <Link

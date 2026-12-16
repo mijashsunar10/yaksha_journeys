@@ -24,7 +24,6 @@ export const metadata: Metadata = {
   },
   description:
     "Trekking in Nepal, Nepal tour packages and the Kailash Mansarovar Yatra in Tibet, planned end-to-end by local experts, with visa assistance and international air tickets.",
-  icons: { icon: "/logo-emblem.png" },
   openGraph: {
     title: site.name,
     description: site.tagline,

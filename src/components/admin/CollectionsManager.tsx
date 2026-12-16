@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { LuExternalLink, LuPencil, LuPlus, LuTrash2, LuX } from "react-icons/lu";
 import { Field, btnPrimary, btnSecondary, inputClass } from "@/components/admin/ui";
 import type { CategoryKey, CollectionMeta } from "@/data/catalog";
 
-type CollectionRow = CollectionMeta & { count: number };
+export type AdminCollectionRow = CollectionMeta & { id: string; count: number };
 
 const catLabels: Record<CategoryKey, string> = {
   trekking: "Trekking",
@@ -15,48 +16,92 @@ const catLabels: Record<CategoryKey, string> = {
   "kailash-yatra": "Kailash Yatra",
 };
 
-/** Manage trip regions / collections. Local state only until backend is added. */
-export function CollectionsManager({ initial }: { initial: CollectionRow[] }) {
+export function CollectionsManager({ initial }: { initial: AdminCollectionRow[] }) {
+  const router = useRouter();
   const [items, setItems] = useState(initial);
-  const [editing, setEditing] = useState<CollectionRow | "new" | null>(null);
+  const [editing, setEditing] = useState<AdminCollectionRow | "new" | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
-  const save = (e: FormEvent<HTMLFormElement>) => {
+  const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSaving(true);
+    setError("");
     const f = new FormData(e.currentTarget);
-    const next: CollectionRow = {
-      slug: String(f.get("slug")).trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
-      category: f.get("category") as CategoryKey,
-      title: String(f.get("title")),
-      sectionHeading: String(f.get("title")).toUpperCase(),
-      subtitle: String(f.get("subtitle")),
-      description: String(f.get("description")),
-      heroImage: String(f.get("heroImage") || "/images/trips/prayerflags.webp"),
-      count: editing && editing !== "new" ? editing.count : 0,
+
+    const payload = {
+      slug: String(f.get("slug") || "").trim(),
+      category: String(f.get("category") || "trekking"),
+      title: String(f.get("title") || "").trim(),
+      subtitle: String(f.get("subtitle") || "").trim(),
+      description: String(f.get("description") || "").trim(),
+      heroImage: String(f.get("heroImage") || "/images/trips/prayerflags.webp").trim(),
     };
-    setItems((list) =>
-      editing && editing !== "new"
-        ? list.map((c) => (c.slug === editing.slug && c.category === editing.category ? next : c))
-        : [next, ...list],
-    );
-    setEditing(null);
+
+    try {
+      const isEdit = editing && editing !== "new";
+      const res = await fetch(
+        isEdit ? `/api/admin/collections/${editing.id}` : "/api/admin/collections",
+        {
+          method: isEdit ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
+      const data = (await res.json()) as { collection?: AdminCollectionRow; error?: string };
+      if (!res.ok || !data.collection) {
+        setError(data.error || "Could not save collection.");
+        return;
+      }
+
+      setItems((list) =>
+        isEdit
+          ? list.map((c) => (c.id === editing.id ? data.collection! : c))
+          : [...list, data.collection!],
+      );
+      setEditing(null);
+      router.refresh();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const remove = (c: CollectionRow) => {
+  const remove = async (c: AdminCollectionRow) => {
     if (!confirm(`Delete collection "${c.title}"?`)) return;
-    setItems((list) => list.filter((x) => !(x.slug === c.slug && x.category === c.category)));
+    try {
+      const res = await fetch(`/api/admin/collections/${c.id}`, { method: "DELETE" });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        alert(data.error || "Could not delete collection.");
+        return;
+      }
+      setItems((list) => list.filter((x) => x.id !== c.id));
+      router.refresh();
+    } catch {
+      alert("Network error. Please try again.");
+    }
   };
 
   return (
     <>
       <div className="mb-4 flex justify-end">
-        <button type="button" onClick={() => setEditing("new")} className={btnPrimary}>
+        <button
+          type="button"
+          onClick={() => {
+            setError("");
+            setEditing("new");
+          }}
+          className={btnPrimary}
+        >
           <LuPlus /> New collection
         </button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((c) => (
-          <article key={`${c.category}-${c.slug}`} className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+          <article key={c.id} className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div className="relative h-32 bg-brand-ink">
               <Image src={c.heroImage} alt="" fill sizes="400px" className="object-cover opacity-70" />
               <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-brand-purple">
@@ -80,7 +125,10 @@ export function CollectionsManager({ initial }: { initial: CollectionRow[] }) {
                 <div className="flex gap-1">
                   <button
                     type="button"
-                    onClick={() => setEditing(c)}
+                    onClick={() => {
+                      setError("");
+                      setEditing(c);
+                    }}
                     aria-label="Edit"
                     className="rounded-lg p-1.5 text-slate-400 hover:bg-brand-mist hover:text-brand-purple"
                   >
@@ -113,6 +161,7 @@ export function CollectionsManager({ initial }: { initial: CollectionRow[] }) {
                 <LuX />
               </button>
             </div>
+            {error && <p className="mb-4 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Title *" className="sm:col-span-2">
                 <input name="title" required defaultValue={editing === "new" ? "" : editing.title} className={inputClass} />
@@ -141,8 +190,8 @@ export function CollectionsManager({ initial }: { initial: CollectionRow[] }) {
               <button type="button" onClick={() => setEditing(null)} className={btnSecondary}>
                 Cancel
               </button>
-              <button type="submit" className={btnPrimary}>
-                Save
+              <button type="submit" disabled={saving} className={btnPrimary}>
+                {saving ? "Saving…" : "Save"}
               </button>
             </div>
           </form>
