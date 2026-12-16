@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
       }),
   experimental: {
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",
+    ...(process.env.NEXT_BUILD_CPUS
+      ? { cpus: Math.max(1, Number.parseInt(process.env.NEXT_BUILD_CPUS, 10) || 1) }
+      : {}),
   },
   turbopack: {
     ...(turbopackRoot ? { root: turbopackRoot } : {}),

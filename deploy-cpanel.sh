@@ -12,7 +12,7 @@ npx prisma generate
 npx prisma migrate deploy
 
 echo "==> Building Next.js standalone bundle..."
-npm run build
+NEXT_BUILD_CPUS=1 UV_THREADPOOL_SIZE=2 RAYON_NUM_THREADS=2 TOKIO_WORKER_THREADS=2 npm run build
 
 echo "==> Copying static assets into standalone bundle..."
 STANDALONE_DIR=".next/standalone"
