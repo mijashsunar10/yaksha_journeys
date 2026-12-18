@@ -16,7 +16,23 @@ export const site = {
   },
 } as const;
 
-export function whatsappLink(message?: string) {
+export type SiteInfo = {
+  name: string;
+  tagline: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  address: string;
+  hours: string;
+  socials: { facebook: string; instagram: string; youtube: string };
+};
+
+/** wa.me link for a WhatsApp number (digits only, country code first). */
+export function waLink(number: string, message?: string) {
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
-  return `https://wa.me/${site.whatsapp}${text}`;
+  return `https://wa.me/${number.replace(/\D/g, "")}${text}`;
+}
+
+export function whatsappLink(message?: string) {
+  return waLink(site.whatsapp, message);
 }

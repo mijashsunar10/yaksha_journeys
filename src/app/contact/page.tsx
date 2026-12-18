@@ -7,14 +7,16 @@ import { PlanTrip } from "@/components/home/PlanTrip";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { site, whatsappLink } from "@/lib/site";
+import { site as siteDefaults, waLink } from "@/lib/site";
+import { getSiteSettings } from "@/lib/public-data";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Get in touch with ${site.name} in Kathmandu for custom Nepal treks, tour packages, Kailash Yatra permits, and travel advice.`,
+  description: `Get in touch with ${siteDefaults.name} in Kathmandu for custom Nepal treks, tour packages, Kailash Yatra permits, and travel advice.`,
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSiteSettings();
   return (
     <>
       <Navbar />
@@ -66,7 +68,7 @@ export default function ContactPage() {
                 title: "WhatsApp",
                 value: "Chat Instantly",
                 note: "Fastest reply, 7 days a week",
-                href: whatsappLink("Hi Yaksha Journeys! I have a question about a trip."),
+                href: waLink(site.whatsapp, "Hi Yaksha Journeys! I have a question about a trip."),
                 external: true,
               },
               {

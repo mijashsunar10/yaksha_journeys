@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { LuCircleCheck, LuMail, LuMapPin, LuPhone, LuSend } from "react-icons/lu";
-import { site, whatsappLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 
 const interests = ["Trekking", "Nepal Tour", "Kailash Yatra", "Visa Help", "Air Tickets"];
 
@@ -16,6 +17,7 @@ const inputClass =
  * Saves enquiries directly to PostgreSQL via POST /api/enquiries.
  */
 export function PlanTrip() {
+  const site = useSite();
   const [picked, setPicked] = useState<string[]>(["Trekking"]);
   const [sent, setSent] = useState(false);
   const [refCode, setRefCode] = useState<string | null>(null);
@@ -76,7 +78,7 @@ export function PlanTrip() {
       ].filter(Boolean);
 
       setRefCode(data.enquiry?.code ?? null);
-      setLastWhatsappUrl(whatsappLink(lines.join("\n")));
+      setLastWhatsappUrl(waLink(site.whatsapp, lines.join("\n")));
       form.reset();
       setSent(true);
     } catch {
@@ -218,7 +220,7 @@ export function PlanTrip() {
               <LuSend /> {submitting ? "Sending…" : "Send enquiry"}
             </button>
             <a
-              href={whatsappLink("Hi Yaksha Journeys! I'd like to plan a trip.")}
+              href={waLink(site.whatsapp, "Hi Yaksha Journeys! I'd like to plan a trip.")}
               target="_blank"
               rel="noopener"
               className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 font-bold text-white transition-all hover:brightness-105"

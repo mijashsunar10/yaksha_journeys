@@ -1,10 +1,12 @@
 import { FaWhatsapp } from "react-icons/fa6";
-import { whatsappLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
+import { getSiteSettings } from "@/lib/public-data";
 
-export function FloatingContact() {
+export async function FloatingContact() {
+  const site = await getSiteSettings();
   return (
     <a
-      href={whatsappLink("Hi Yaksha Journeys! I'd like to know more about your trips.")}
+      href={waLink(site.whatsapp, "Hi Yaksha Journeys! I'd like to know more about your trips.")}
       target="_blank"
       rel="noopener"
       aria-label="Chat with us on WhatsApp"

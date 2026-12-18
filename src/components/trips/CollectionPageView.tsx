@@ -9,7 +9,8 @@ import { LineHeading } from "@/components/trips/LineHeading";
 import { PackageCard } from "@/components/trips/PackageCard";
 import { categoryPages, type CategoryKey, type PackageItem } from "@/data/catalog";
 import { getCollectionsByCategory } from "@/lib/public-data";
-import { whatsappLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
+import { getSiteSettings } from "@/lib/public-data";
 
 type Props = {
   category: CategoryKey;
@@ -32,6 +33,7 @@ export async function CollectionPageView({
   sectionSubtitle,
   items,
 }: Props) {
+  const site = await getSiteSettings();
   const catMeta = categoryPages[category];
   const subCollections = await getCollectionsByCategory(category);
 
@@ -135,7 +137,7 @@ export async function CollectionPageView({
             </div>
             <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
               <a
-                href={whatsappLink(`Hi Yaksha Journeys! I'm interested in ${heroTitle} packages.`)}
+                href={waLink(site.whatsapp, `Hi Yaksha Journeys! I'm interested in ${heroTitle} packages.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.02]"

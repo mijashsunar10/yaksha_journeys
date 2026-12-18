@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { CategoryKey, CollectionMeta, PackageItem } from "@/data/catalog";
 import { prisma } from "@/lib/db";
 import { toPrismaCategory, toUiCategory, type DayStep } from "@/lib/mappers";
+import { site as siteDefaults, type SiteInfo } from "@/lib/site";
 
 /**
  * Public-site reads from the database. Cached and tagged so admin
@@ -115,6 +116,30 @@ export async function getPublishedReviews(limit = 3): Promise<PublicReview[]> {
     select: { name: true, from: true, trip: true, quote: true, rating: true },
   });
   return rows;
+}
+
+/** Company contact details from Admin → Settings, falling back to lib/site.ts defaults. */
+export async function getSiteSettings(): Promise<SiteInfo> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(PUBLIC_TAGS.settings);
+
+  const s = await prisma.siteSettings.findUnique({ where: { id: 1 } });
+  if (!s) return { ...siteDefaults, socials: { ...siteDefaults.socials } };
+  return {
+    name: s.name || siteDefaults.name,
+    tagline: s.tagline || siteDefaults.tagline,
+    phone: s.phone || siteDefaults.phone,
+    whatsapp: s.whatsapp || siteDefaults.whatsapp,
+    email: s.email || siteDefaults.email,
+    address: s.address || siteDefaults.address,
+    hours: s.hours || siteDefaults.hours,
+    socials: {
+      facebook: s.facebookUrl || "#",
+      instagram: s.instagramUrl || "#",
+      youtube: s.youtubeUrl || "#",
+    },
+  };
 }
 
 // Re-exported so callers needing the Prisma enum mapping don't reach into mappers.

@@ -26,7 +26,8 @@ import { FaqList } from "@/components/ui/FaqList";
 import { categoryFaqs } from "@/data/faqs";
 import { categoryPages } from "@/data/catalog";
 import { getPackageBySlug, getPackages, getRelatedPackages } from "@/lib/public-data";
-import { site, whatsappLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
+import { getSiteSettings } from "@/lib/public-data";
 
 export async function generateStaticParams() {
   return (await getPackages()).map((p) => ({ slug: p.slug }));
@@ -71,6 +72,7 @@ export default function TripDetailPage({ params }: { params: Promise<{ slug: str
 }
 
 async function TripDetailContent({ params }: { params: Promise<{ slug: string }> }) {
+  const site = await getSiteSettings();
   const { slug } = await params;
   const trip = await getPackageBySlug(slug);
   if (!trip) notFound();
@@ -234,7 +236,7 @@ async function TripDetailContent({ params }: { params: Promise<{ slug: string }>
 
               <div className="mt-6 space-y-3">
                 <a
-                  href={whatsappLink(
+                  href={waLink(site.whatsapp, 
                     `Hi Yaksha Journeys! I'd like details and availability for "${trip.title}" (${trip.duration}).`,
                   )}
                   target="_blank"

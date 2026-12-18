@@ -6,9 +6,11 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { LuArrowUpRight, LuMenu, LuX } from "react-icons/lu";
 import { Logo } from "@/components/Logo";
 import { navLinks } from "@/data/home";
-import { site, whatsappLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 
 export function Navbar() {
+  const site = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -155,7 +157,7 @@ export function Navbar() {
             Browse All Trips
           </Link>
           <a
-            href={whatsappLink("Hi Yaksha Journeys! I'd like to plan a trip.")}
+            href={waLink(site.whatsapp, "Hi Yaksha Journeys! I'd like to plan a trip.")}
             className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-4 font-bold text-white"
           >
             <FaWhatsapp className="text-xl" /> Chat on WhatsApp

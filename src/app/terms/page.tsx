@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
-import { site } from "@/lib/site";
+import { getSiteSettings } from "@/lib/public-data";
 
 export const metadata: Metadata = { title: "Terms & Booking Conditions" };
 
 // Template wording: confirm deposit and cancellation figures with the company before going live.
-export default function TermsPage() {
+export default async function TermsPage() {
+  const site = await getSiteSettings();
   return (
     <LegalPage
       title="Terms & Booking Conditions"

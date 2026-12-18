@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { Logo } from "@/components/Logo";
-import { site } from "@/lib/site";
+import { getSiteSettings } from "@/lib/public-data";
 
 const columns = [
   {
@@ -43,7 +43,8 @@ const columns = [
 // Static so the footer stays fully prerendered (update yearly or move to a client component).
 const YEAR = 2026;
 
-export function Footer() {
+export async function Footer() {
+  const site = await getSiteSettings();
   return (
     <footer className="relative overflow-hidden bg-[#0d0718] text-white">
       <div className="h-1 bg-gradient-to-r from-brand-purple via-brand-gold-light to-brand-blue" />

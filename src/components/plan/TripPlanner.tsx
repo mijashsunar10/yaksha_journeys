@@ -16,7 +16,8 @@ import {
   LuSparkles,
 } from "react-icons/lu";
 import type { CategoryKey, PackageItem } from "@/data/catalog";
-import { site, whatsappLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 
 type JourneyKey = CategoryKey | "custom";
 type DurationKey = "short" | "classic" | "expedition" | "grand";
@@ -81,6 +82,7 @@ const pill = (on: boolean) =>
   }`;
 
 export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
+  const site = useSite();
   const [journey, setJourney] = useState<JourneyKey>("trekking");
   const [region, setRegion] = useState("Not sure yet");
   const [duration, setDuration] = useState<DurationKey>("classic");
@@ -233,7 +235,7 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a
-              href={whatsappLink(buildBrief())}
+              href={waLink(site.whatsapp, buildBrief())}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white shadow-md hover:brightness-105"
@@ -463,7 +465,7 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
                 <LuSparkles className="text-base" /> {submitting ? "Saving your plan…" : "Submit Trip Plan"}
               </button>
               <a
-                href={whatsappLink(buildBrief())}
+                href={waLink(site.whatsapp, buildBrief())}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:brightness-105"

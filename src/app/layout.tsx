@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteProvider } from "@/components/SiteProvider";
+import { getSiteSettings } from "@/lib/public-data";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -32,11 +34,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${heading.variable} ${body.variable} antialiased`}>
       <body suppressHydrationWarning className="min-h-screen bg-white text-foreground">
-        {children}
+        <SiteProvider value={await getSiteSettings()}>{children}</SiteProvider>
       </body>
     </html>
   );
