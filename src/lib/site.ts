@@ -4,9 +4,9 @@
 export const site = {
   name: "Yaksha Journeys",
   tagline: "Guardian of your next journey",
-  phone: "+977 1-4XXXXXX",
-  whatsapp: "9779800000000", // digits only, country code first (used for wa.me links)
-  email: "info@yakshajourneys.com",
+  phone: "+977 971-8019550",
+  whatsapp: "9779718019550", // digits only, country code first (used for wa.me links)
+  email: "yakshajourneys@outlook.com",
   address: "Thamel, Kathmandu, Nepal",
   hours: "Open 7 days · 8am–8pm NPT",
   socials: {
