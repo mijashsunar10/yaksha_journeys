@@ -7,12 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { LineHeading } from "@/components/trips/LineHeading";
 import { PackageCard } from "@/components/trips/PackageCard";
-import {
-  categoryPages,
-  getCollectionsByCategory,
-  type CategoryKey,
-  type PackageItem,
-} from "@/data/catalog";
+import { categoryPages, type CategoryKey, type PackageItem } from "@/data/catalog";
+import { getCollectionsByCategory } from "@/lib/public-data";
 import { whatsappLink } from "@/lib/site";
 
 type Props = {
@@ -26,7 +22,7 @@ type Props = {
   items: PackageItem[];
 };
 
-export function CollectionPageView({
+export async function CollectionPageView({
   category,
   activeCollectionSlug,
   heroTitle,
@@ -37,7 +33,7 @@ export function CollectionPageView({
   items,
 }: Props) {
   const catMeta = categoryPages[category];
-  const subCollections = getCollectionsByCategory(category);
+  const subCollections = await getCollectionsByCategory(category);
 
   return (
     <>

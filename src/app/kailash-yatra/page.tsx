@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CollectionPageView } from "@/components/trips/CollectionPageView";
-import { categoryPages, getPackagesByCategory } from "@/data/catalog";
+import { categoryPages } from "@/data/catalog";
+import { getPackagesByCategory } from "@/lib/public-data";
 
 const meta = categoryPages["kailash-yatra"];
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description: meta.subtitle,
 };
 
-export default function KailashYatraPage() {
+export default async function KailashYatraPage() {
   return (
     <CollectionPageView
       category="kailash-yatra"
@@ -18,7 +19,7 @@ export default function KailashYatraPage() {
       heroImage={meta.heroImage}
       sectionHeading={meta.sectionHeading}
       sectionSubtitle="Overland road journeys via Kerung and helicopter charters via Simikot & Hilsa."
-      items={getPackagesByCategory("kailash-yatra")}
+      items={await getPackagesByCategory("kailash-yatra")}
     />
   );
 }

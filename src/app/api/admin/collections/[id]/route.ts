@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { revalidatePublic } from "@/lib/revalidate";
 import { slugify, toPrismaCategory, toUiCategory } from "@/lib/mappers";
 
 export async function PATCH(
@@ -65,6 +66,7 @@ export async function PATCH(
       },
       include: { _count: { select: { packages: true } } },
     });
+    revalidatePublic("catalog");
 
     return NextResponse.json({
       collection: {
@@ -117,6 +119,7 @@ export async function DELETE(
     }
 
     await prisma.collection.delete({ where: { id } });
+    revalidatePublic("catalog");
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Delete collection error:", error);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CollectionPageView } from "@/components/trips/CollectionPageView";
-import { categoryPages, getPackagesByCategory } from "@/data/catalog";
+import { categoryPages } from "@/data/catalog";
+import { getPackagesByCategory } from "@/lib/public-data";
 
 const meta = categoryPages.trekking;
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description: meta.subtitle,
 };
 
-export default function TrekkingPage() {
+export default async function TrekkingPage() {
   return (
     <CollectionPageView
       category="trekking"
@@ -18,7 +19,7 @@ export default function TrekkingPage() {
       heroImage={meta.heroImage}
       sectionHeading={meta.sectionHeading}
       sectionSubtitle="Choose a classic trail or browse by Himalayan region above."
-      items={getPackagesByCategory("trekking")}
+      items={await getPackagesByCategory("trekking")}
     />
   );
 }

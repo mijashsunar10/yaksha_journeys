@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { revalidatePublic } from "@/lib/revalidate";
 import { site } from "@/lib/site";
 
 function defaultSettings() {
@@ -79,6 +80,7 @@ export async function PUT(request: Request) {
         youtubeUrl,
       },
     });
+    revalidatePublic("settings");
 
     return NextResponse.json({ settings });
   } catch (error) {

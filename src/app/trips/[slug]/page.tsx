@@ -24,16 +24,17 @@ import { LineHeading } from "@/components/trips/LineHeading";
 import { PackageCard } from "@/components/trips/PackageCard";
 import { FaqList } from "@/components/ui/FaqList";
 import { categoryFaqs } from "@/data/faqs";
-import { categoryPages, getPackageBySlug, getRelatedPackages, packages } from "@/data/catalog";
+import { categoryPages } from "@/data/catalog";
+import { getPackageBySlug, getPackages, getRelatedPackages } from "@/lib/public-data";
 import { site, whatsappLink } from "@/lib/site";
 
-export function generateStaticParams() {
-  return packages.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getPackages()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const trip = getPackageBySlug(slug);
+  const trip = await getPackageBySlug(slug);
   if (!trip) return {};
   return {
     title: trip.title,
@@ -71,11 +72,11 @@ export default function TripDetailPage({ params }: { params: Promise<{ slug: str
 
 async function TripDetailContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const trip = getPackageBySlug(slug);
+  const trip = await getPackageBySlug(slug);
   if (!trip) notFound();
 
   const catMeta = categoryPages[trip.category];
-  const related = getRelatedPackages(trip, 3);
+  const related = await getRelatedPackages(trip, 3);
 
   return (
     <main className="bg-brand-mist">

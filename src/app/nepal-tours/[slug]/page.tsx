@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CollectionPageView } from "@/components/trips/CollectionPageView";
-import { getCollection, getCollectionsByCategory, getPackagesByCollection } from "@/data/catalog";
+import { getCollection, getCollectionsByCategory, getPackagesByCollection } from "@/lib/public-data";
 
-export function generateStaticParams() {
-  return getCollectionsByCategory("nepal-tours").map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await getCollectionsByCategory("nepal-tours")).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const col = getCollection("nepal-tours", slug);
+  const col = await getCollection("nepal-tours", slug);
   if (!col) return {};
   return { title: col.title, description: col.description };
 }
@@ -29,7 +29,7 @@ export default function NepalTourCollectionPage({ params }: { params: Promise<{ 
 
 async function NepalTourCollectionContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const col = getCollection("nepal-tours", slug);
+  const col = await getCollection("nepal-tours", slug);
   if (!col) notFound();
 
   return (
@@ -41,7 +41,7 @@ async function NepalTourCollectionContent({ params }: { params: Promise<{ slug: 
       heroImage={col.heroImage}
       sectionHeading={col.sectionHeading}
       sectionSubtitle={col.subtitle}
-      items={getPackagesByCollection(col.slug)}
+      items={await getPackagesByCollection(col.slug)}
     />
   );
 }

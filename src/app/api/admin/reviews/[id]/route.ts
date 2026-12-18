@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { revalidatePublic } from "@/lib/revalidate";
 
 export async function PATCH(
   request: Request,
@@ -42,6 +43,7 @@ export async function PATCH(
       where: { id },
       data,
     });
+    revalidatePublic("reviews");
 
     return NextResponse.json({ review });
   } catch (error) {
@@ -63,6 +65,7 @@ export async function DELETE(
 
   try {
     await prisma.review.delete({ where: { id } });
+    revalidatePublic("reviews");
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Delete review error:", error);

@@ -6,7 +6,7 @@ import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { TripPlanner } from "@/components/plan/TripPlanner";
-import { packages } from "@/data/catalog";
+import { getPackages } from "@/lib/public-data";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ const steps = [
   },
 ];
 
-export default function PlanMyTripPage() {
+export default async function PlanMyTripPage() {
   return (
     <>
       <Navbar />
@@ -88,7 +88,7 @@ export default function PlanMyTripPage() {
         </section>
 
         {/* Interactive 4-Step Planner */}
-        <TripPlanner allPackages={packages} />
+        <TripPlanner allPackages={await getPackages()} />
 
         {/* How It Works Reassurance Strip */}
         <section className="border-t border-brand-purple/10 bg-white py-16 sm:py-20">

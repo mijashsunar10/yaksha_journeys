@@ -2,9 +2,11 @@ import { FaStar } from "react-icons/fa6";
 import { LuQuote } from "react-icons/lu";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { testimonials } from "@/data/home";
+import { getPublishedReviews } from "@/lib/public-data";
 
-export function Testimonials() {
+export async function Testimonials() {
+  const testimonials = await getPublishedReviews(3);
+  if (testimonials.length === 0) return null;
   return (
     <section className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -29,8 +31,8 @@ export function Testimonials() {
               }`}
             >
               <LuQuote className={`text-5xl ${i === 1 ? "text-brand-gold-light" : "text-brand-purple/25"}`} />
-              <div className="mt-4 flex gap-1 text-brand-gold-light" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }, (_, s) => (
+              <div className="mt-4 flex gap-1 text-brand-gold-light" aria-label={`${t.rating} out of 5 stars`}>
+                {Array.from({ length: t.rating }, (_, s) => (
                   <FaStar key={s} />
                 ))}
               </div>

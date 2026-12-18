@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { revalidatePublic } from "@/lib/revalidate";
 import { slugify, toPrismaCategory, toUiCategory } from "@/lib/mappers";
 
 export async function GET() {
@@ -83,6 +84,7 @@ export async function POST(request: Request) {
         sortOrder: count,
       },
     });
+    revalidatePublic("catalog");
 
     return NextResponse.json(
       {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Difficulty } from "@/generated/prisma/client";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { revalidatePublic } from "@/lib/revalidate";
 import {
   parseItinerary,
   parseStringArray,
@@ -151,6 +152,7 @@ export async function PATCH(
         published,
       },
     });
+    revalidatePublic("catalog");
 
     return NextResponse.json({ package: serializePackage(updated) });
   } catch (error) {
@@ -172,6 +174,7 @@ export async function DELETE(
 
   try {
     await prisma.package.delete({ where: { slug } });
+    revalidatePublic("catalog");
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Delete package error:", error);

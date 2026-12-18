@@ -1,3 +1,4 @@
+import { getPackages } from "@/lib/public-data";
 import { HeroSearch } from "./HeroSearch";
 import { HeroSlideshow } from "./HeroSlideshow";
 import { HeroVideo } from "./HeroVideo";
@@ -9,7 +10,14 @@ import { HeroVideo } from "./HeroVideo";
  */
 const HERO_BACKGROUND = "video" as "photos" | "video";
 
-export function Hero() {
+export async function Hero() {
+  const searchItems = (await getPackages()).map(({ slug, title, regionLabel, category, duration }) => ({
+    slug,
+    title,
+    regionLabel,
+    category,
+    duration,
+  }));
   return (
     <section className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-brand-ink">
       {HERO_BACKGROUND === "video" ? <HeroVideo /> : <HeroSlideshow />}
@@ -32,7 +40,7 @@ export function Hero() {
         </h1>
 
         <div className="mt-9 w-full max-w-2xl animate-[fade-up_1s_0.6s_ease-out_both]">
-          <HeroSearch />
+          <HeroSearch packages={searchItems} />
         </div>
       </div>
     </section>

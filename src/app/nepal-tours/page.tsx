@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CollectionPageView } from "@/components/trips/CollectionPageView";
-import { categoryPages, getPackagesByCategory } from "@/data/catalog";
+import { categoryPages } from "@/data/catalog";
+import { getPackagesByCategory } from "@/lib/public-data";
 
 const meta = categoryPages["nepal-tours"];
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description: meta.subtitle,
 };
 
-export default function NepalToursPage() {
+export default async function NepalToursPage() {
   return (
     <CollectionPageView
       category="nepal-tours"
@@ -18,7 +19,7 @@ export default function NepalToursPage() {
       heroImage={meta.heroImage}
       sectionHeading={meta.sectionHeading}
       sectionSubtitle="Private cultural, lakeside, wildlife and family tour packages across Nepal."
-      items={getPackagesByCategory("nepal-tours")}
+      items={await getPackagesByCategory("nepal-tours")}
     />
   );
 }

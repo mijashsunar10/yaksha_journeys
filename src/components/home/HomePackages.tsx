@@ -2,7 +2,8 @@ import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { LineHeading } from "@/components/trips/LineHeading";
 import { PackageCard } from "@/components/trips/PackageCard";
-import { getPackagesByCategory, type CategoryKey } from "@/data/catalog";
+import type { CategoryKey } from "@/data/catalog";
+import { getPackages } from "@/lib/public-data";
 
 const homeSections: {
   key: CategoryKey;
@@ -42,11 +43,12 @@ const homeSections: {
  * Showcases 3 screenshot-style package cards per main category directly on the home page,
  * each linking into its full listing page and individual trip detail page.
  */
-export function HomePackages() {
+export async function HomePackages() {
+  const all = await getPackages();
   return (
     <div id="trips">
       {homeSections.map((section) => {
-        const items = getPackagesByCategory(section.key).slice(0, 3);
+        const items = all.filter((p) => p.category === section.key).slice(0, 3);
         return (
           <section key={section.key} className={`${section.bg} py-16 sm:py-20`}>
             <div className="mx-auto max-w-7xl px-5 sm:px-8">

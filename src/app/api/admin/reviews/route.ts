@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { revalidatePublic } from "@/lib/revalidate";
 
 async function generateReviewCode(): Promise<string> {
   const existing = await prisma.review.findMany({
@@ -61,6 +62,7 @@ export async function POST(request: Request) {
         published,
       },
     });
+    revalidatePublic("reviews");
 
     return NextResponse.json({ review }, { status: 201 });
   } catch (error) {

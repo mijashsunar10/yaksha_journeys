@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CollectionPageView } from "@/components/trips/CollectionPageView";
-import { getCollection, getCollectionsByCategory, getPackagesByCollection } from "@/data/catalog";
+import { getCollection, getCollectionsByCategory, getPackagesByCollection } from "@/lib/public-data";
 
-export function generateStaticParams() {
-  return getCollectionsByCategory("kailash-yatra").map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await getCollectionsByCategory("kailash-yatra")).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const col = getCollection("kailash-yatra", slug);
+  const col = await getCollection("kailash-yatra", slug);
   if (!col) return {};
   return { title: col.title, description: col.description };
 }
@@ -29,7 +29,7 @@ export default function KailashCollectionPage({ params }: { params: Promise<{ sl
 
 async function KailashCollectionContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const col = getCollection("kailash-yatra", slug);
+  const col = await getCollection("kailash-yatra", slug);
   if (!col) notFound();
 
   return (
@@ -41,7 +41,7 @@ async function KailashCollectionContent({ params }: { params: Promise<{ slug: st
       heroImage={col.heroImage}
       sectionHeading={col.sectionHeading}
       sectionSubtitle={col.subtitle}
-      items={getPackagesByCollection(col.slug)}
+      items={await getPackagesByCollection(col.slug)}
     />
   );
 }

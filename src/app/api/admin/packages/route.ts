@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Difficulty } from "@/generated/prisma/client";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { revalidatePublic } from "@/lib/revalidate";
 import {
   parseItinerary,
   parseStringArray,
@@ -104,6 +105,7 @@ export async function POST(request: Request) {
         published,
       },
     });
+    revalidatePublic("catalog");
 
     return NextResponse.json({ package: serializePackage(created) }, { status: 201 });
   } catch (error) {

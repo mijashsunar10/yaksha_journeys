@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
 import { LuArrowRight, LuClock, LuSearch } from "react-icons/lu";
-import { packages } from "@/data/catalog";
+import type { PackageItem } from "@/data/catalog";
+
+export type SearchItem = Pick<PackageItem, "slug" | "title" | "regionLabel" | "category" | "duration">;
 
 /** Centered hero search: suggests matching trips while typing. */
-export function HeroSearch() {
+export function HeroSearch({ packages }: { packages: SearchItem[] }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
@@ -19,7 +21,7 @@ export function HeroSearch() {
     return packages
       .filter((t) => `${t.title} ${t.regionLabel} ${t.category}`.toLowerCase().includes(q))
       .slice(0, 6);
-  }, [query]);
+  }, [query, packages]);
 
   const open = focused && query.trim().length > 0;
 
