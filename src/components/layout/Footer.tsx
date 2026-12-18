@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa6";
 import { Logo } from "@/components/Logo";
 import { getSiteSettings } from "@/lib/public-data";
 
@@ -61,6 +61,7 @@ export async function Footer() {
                 { href: site.socials.facebook, icon: FaFacebookF, label: "Facebook" },
                 { href: site.socials.instagram, icon: FaInstagram, label: "Instagram" },
                 { href: site.socials.youtube, icon: FaYoutube, label: "YouTube" },
+                { href: site.socials.tiktok, icon: FaTiktok, label: "TikTok" },
               ]
                 .filter(({ href }) => href !== "#") // hidden until real links are added in site.ts
                 .map(({ href, icon: Icon, label }) => (

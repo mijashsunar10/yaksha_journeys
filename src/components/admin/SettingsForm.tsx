@@ -16,6 +16,7 @@ export type AdminSiteSettings = {
   facebookUrl: string;
   instagramUrl: string;
   youtubeUrl: string;
+  tiktokUrl: string;
 };
 
 export function SettingsForm({ initial }: { initial: AdminSiteSettings }) {
@@ -42,6 +43,7 @@ export function SettingsForm({ initial }: { initial: AdminSiteSettings }) {
       facebookUrl: String(f.get("facebookUrl") || "").trim(),
       instagramUrl: String(f.get("instagramUrl") || "").trim(),
       youtubeUrl: String(f.get("youtubeUrl") || "").trim(),
+      tiktokUrl: String(f.get("tiktokUrl") || "").trim(),
     };
 
     try {
@@ -105,6 +107,9 @@ export function SettingsForm({ initial }: { initial: AdminSiteSettings }) {
           </Field>
           <Field label="YouTube URL">
             <input name="youtubeUrl" defaultValue={initial.youtubeUrl} placeholder="https://youtube.com/..." className={inputClass} />
+          </Field>
+          <Field label="TikTok URL">
+            <input name="tiktokUrl" defaultValue={initial.tiktokUrl} placeholder="https://www.tiktok.com/@..." className={inputClass} />
           </Field>
         </div>
       </Card>

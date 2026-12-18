@@ -45,13 +45,13 @@ export function Navbar() {
         >
           <Logo light={!solid} />
 
-          <div className="flex items-center gap-8">
-            <ul className="hidden items-center gap-8 xl:flex">
+          <div className="flex items-center gap-5 min-[1700px]:gap-8">
+            <ul className="hidden items-center gap-5 xl:flex min-[1700px]:gap-7">
               {navLinks.map((link) => (
                 <li key={link.label} className="group relative">
                   <Link
                     href={link.href}
-                    className={`relative py-2 text-[0.82rem] font-bold uppercase tracking-[0.14em] transition-colors ${
+                    className={`relative whitespace-nowrap py-2 text-[0.74rem] font-bold uppercase tracking-[0.1em] transition-colors ${
                       solid ? "text-brand-ink hover:text-brand-purple" : "text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)] hover:text-brand-gold-light"
                     }`}
                   >

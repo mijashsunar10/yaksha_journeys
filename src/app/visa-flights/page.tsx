@@ -24,7 +24,7 @@ export default function VisaFlightsPage() {
           text="From your Nepal visa and Tibet permits to flights into Kathmandu and on to Lukla or Simikot, we handle the paperwork so you can focus on the journey."
         />
         <VisaFlights />
-        <PlanTrip />
+        <PlanTrip defaultInterests={["Air Tickets"]} />
       </main>
       <Footer />
       <FloatingContact />

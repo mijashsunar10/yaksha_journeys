@@ -13,6 +13,7 @@ export const site = {
     facebook: "#",
     instagram: "#",
     youtube: "#",
+    tiktok: "#",
   },
 } as const;
 
@@ -24,7 +25,7 @@ export type SiteInfo = {
   email: string;
   address: string;
   hours: string;
-  socials: { facebook: string; instagram: string; youtube: string };
+  socials: { facebook: string; instagram: string; youtube: string; tiktok: string };
 };
 
 /** wa.me link for a WhatsApp number (digits only, country code first). */

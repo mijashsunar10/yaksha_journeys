@@ -16,6 +16,7 @@ function defaultSettings() {
     facebookUrl: site.socials.facebook === "#" ? "" : site.socials.facebook,
     instagramUrl: site.socials.instagram === "#" ? "" : site.socials.instagram,
     youtubeUrl: site.socials.youtube === "#" ? "" : site.socials.youtube,
+    tiktokUrl: site.socials.tiktok === "#" ? "" : site.socials.tiktok,
   };
 }
 
@@ -47,6 +48,7 @@ export async function PUT(request: Request) {
     const facebookUrl = typeof body.facebookUrl === "string" ? body.facebookUrl.trim() : "";
     const instagramUrl = typeof body.instagramUrl === "string" ? body.instagramUrl.trim() : "";
     const youtubeUrl = typeof body.youtubeUrl === "string" ? body.youtubeUrl.trim() : "";
+    const tiktokUrl = typeof body.tiktokUrl === "string" ? body.tiktokUrl.trim() : "";
 
     if (!name || !email) {
       return NextResponse.json({ error: "Company name and email are required." }, { status: 400 });
@@ -65,6 +67,7 @@ export async function PUT(request: Request) {
         facebookUrl,
         instagramUrl,
         youtubeUrl,
+        tiktokUrl,
       },
       create: {
         id: 1,
@@ -78,6 +81,7 @@ export async function PUT(request: Request) {
         facebookUrl,
         instagramUrl,
         youtubeUrl,
+        tiktokUrl,
       },
     });
     revalidatePublic("settings");

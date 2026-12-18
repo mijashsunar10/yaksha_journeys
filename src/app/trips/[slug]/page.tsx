@@ -223,13 +223,22 @@ async function TripDetailContent({ params }: { params: Promise<{ slug: string }>
 
             {/* Right Sticky Booking / Enquiry Card */}
             <aside className="rounded-3xl border border-brand-purple/15 bg-white p-6 shadow-[0_14px_40px_-15px_rgba(90,31,140,0.2)] lg:sticky lg:top-24 sm:p-7">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Starting From</p>
-              <div className="mt-1 flex items-baseline gap-2">
-                <span className="font-display text-4xl font-bold text-brand-purple-dark">
-                  US${trip.priceFrom.toLocaleString("en-US")}
-                </span>
-                <span className="text-sm text-slate-500">/ person</span>
-              </div>
+              {trip.priceFrom > 0 ? (
+                <>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Starting From</p>
+                  <div className="mt-1 flex items-baseline gap-2">
+                    <span className="font-display text-4xl font-bold text-brand-purple-dark">
+                      US${trip.priceFrom.toLocaleString("en-US")}
+                    </span>
+                    <span className="text-sm text-slate-500">/ person</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Price</p>
+                  <p className="mt-1 font-display text-3xl font-bold text-brand-purple-dark">On request</p>
+                </>
+              )}
               <p className="mt-2 text-xs text-slate-500">
                 Private &amp; small-group departures available. Transparent pricing with zero hidden fees.
               </p>

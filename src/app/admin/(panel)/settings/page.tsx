@@ -24,6 +24,7 @@ async function SettingsData() {
         facebookUrl: row.facebookUrl,
         instagramUrl: row.instagramUrl,
         youtubeUrl: row.youtubeUrl,
+        tiktokUrl: row.tiktokUrl,
       }
     : {
         name: site.name,
@@ -36,6 +37,7 @@ async function SettingsData() {
         facebookUrl: site.socials.facebook === "#" ? "" : site.socials.facebook,
         instagramUrl: site.socials.instagram === "#" ? "" : site.socials.instagram,
         youtubeUrl: site.socials.youtube === "#" ? "" : site.socials.youtube,
+        tiktokUrl: "",
       };
 
   return <SettingsForm initial={initial} />;

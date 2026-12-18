@@ -187,6 +187,7 @@ model SiteSettings {
   facebookUrl  String   @default("")
   instagramUrl String   @default("")
   youtubeUrl   String   @default("")
+  tiktokUrl    String   @default("")
   updatedAt    DateTime @updatedAt
 
   @@map("site_settings")

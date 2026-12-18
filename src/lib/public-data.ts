@@ -138,6 +138,7 @@ export async function getSiteSettings(): Promise<SiteInfo> {
       facebook: s.facebookUrl || "#",
       instagram: s.instagramUrl || "#",
       youtube: s.youtubeUrl || "#",
+      tiktok: s.tiktokUrl || "#",
     },
   };
 }

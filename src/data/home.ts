@@ -41,6 +41,9 @@ export const navLinks = [
       { label: "Pokhara Getaways", href: "/nepal-tours/pokhara" },
       { label: "Chitwan Safari", href: "/nepal-tours/chitwan" },
       { label: "Family Holidays", href: "/nepal-tours/family" },
+      { label: "Pilgrimage Tours", href: "/nepal-tours/pilgrimage" },
+      { label: "Hill Stations & Getaways", href: "/nepal-tours/hill-stations" },
+      { label: "Wildlife & Jungle Safaris", href: "/nepal-tours/wildlife" },
     ],
   },
   {
@@ -52,6 +55,8 @@ export const navLinks = [
       { label: "Helicopter Yatra", href: "/kailash-yatra/helicopter" },
     ],
   },
+  { label: "Heli Tours", href: "/nepal-tours/heli-tours" },
+  { label: "Air Tickets", href: "/visa-flights#plan" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

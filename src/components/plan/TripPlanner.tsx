@@ -535,7 +535,7 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
                       <p className="truncate text-sm font-bold text-brand-ink group-hover:text-brand-purple">{p.title}</p>
                       <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
                         <LuMountain className="text-brand-purple" /> {p.duration} ·{" "}
-                        <span className="font-semibold text-brand-purple-dark">US${p.priceFrom.toLocaleString()}</span>
+                        <span className="font-semibold text-brand-purple-dark">{p.priceFrom > 0 ? `US$${p.priceFrom.toLocaleString()}` : "On request"}</span>
                       </p>
                     </div>
                   </Link>

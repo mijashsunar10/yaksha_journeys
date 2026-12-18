@@ -16,9 +16,9 @@ const inputClass =
  * Public enquiry form used on the Home and Contact pages.
  * Saves enquiries directly to PostgreSQL via POST /api/enquiries.
  */
-export function PlanTrip() {
+export function PlanTrip({ defaultInterests = ["Trekking"] }: { defaultInterests?: string[] } = {}) {
   const site = useSite();
-  const [picked, setPicked] = useState<string[]>(["Trekking"]);
+  const [picked, setPicked] = useState<string[]>(defaultInterests);
   const [sent, setSent] = useState(false);
   const [refCode, setRefCode] = useState<string | null>(null);
   const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
