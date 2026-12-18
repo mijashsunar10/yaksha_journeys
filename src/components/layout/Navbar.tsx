@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
+import { LuUserRound } from "react-icons/lu";
+import { LuLayoutDashboard } from "react-icons/lu";
 import { LuArrowUpRight, LuMenu, LuX } from "react-icons/lu";
 import { Logo } from "@/components/Logo";
 import { navLinks } from "@/data/home";
@@ -12,6 +14,17 @@ import { useSite } from "@/components/SiteProvider";
 export function Navbar() {
   const site = useSite();
   const [scrolled, setScrolled] = useState(false);
+  // Admin shortcut next to the logo, shown only to a signed-in admin.
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/admin/auth/me", { cache: "no-store" })
+      .then((r) => alive && setIsAdmin(r.ok))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -43,7 +56,38 @@ export function Navbar() {
             scrolled ? "h-[4.5rem]" : "h-24"
           }`}
         >
-          <Logo light={!solid} />
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
+            <Logo light={!solid} />
+            {/* Admin: /admin shows the dashboard when signed in, otherwise the login page. */}
+            <Link
+              href="/admin"
+              aria-label="Admin login"
+              title="Admin login / dashboard"
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                solid
+                  ? "border-brand-purple/20 bg-brand-purple/5 text-brand-purple hover:bg-brand-purple hover:text-white"
+                  : "border-white/40 bg-white/10 text-white hover:bg-white hover:text-brand-purple"
+              }`}
+            >
+              <LuUserRound className="text-sm" />
+            </Link>
+          </div>
+            {isAdmin && (
+              <Link
+                href="/admin"
+                aria-label="Open admin dashboard"
+                title="Admin dashboard"
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                  solid
+                    ? "border-brand-purple/20 bg-brand-purple/5 text-brand-purple hover:bg-brand-purple hover:text-white"
+                    : "border-white/40 bg-white/10 text-white hover:bg-white hover:text-brand-purple"
+                }`}
+              >
+                <LuLayoutDashboard className="text-sm" />
+              </Link>
+            )}
+          </div>
 
           <div className="flex items-center gap-5 min-[1700px]:gap-8">
             <ul className="hidden items-center gap-5 xl:flex min-[1700px]:gap-7">

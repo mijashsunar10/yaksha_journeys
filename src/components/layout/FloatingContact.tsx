@@ -21,7 +21,7 @@ export async function FloatingContact() {
       {socials.length > 0 && (
         <nav
           aria-label="Social media"
-          className="fixed right-2 top-1/2 z-40 flex -translate-y-1/2 flex-col gap-2 sm:right-4"
+          className="fixed bottom-24 right-5 z-40 flex flex-col gap-2 sm:bottom-auto sm:right-4 sm:top-1/2 sm:-translate-y-1/2"
         >
           {socials.map(({ href, icon: Icon, label, color }) => (
             <a
