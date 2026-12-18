@@ -33,7 +33,13 @@ const nextConfig: NextConfig = {
   experimental: {
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",
     ...(process.env.NEXT_BUILD_CPUS
-      ? { cpus: Math.max(1, Number.parseInt(process.env.NEXT_BUILD_CPUS, 10) || 1) }
+      ? {
+          cpus: Math.max(1, Number.parseInt(process.env.NEXT_BUILD_CPUS, 10) || 1),
+          memoryBasedWorkersCount: false,
+          staticGenerationMaxConcurrency: 1,
+          staticGenerationMinPagesPerWorker: 1000,
+          staticGenerationRetryCount: 3,
+        }
       : {}),
   },
   turbopack: {
