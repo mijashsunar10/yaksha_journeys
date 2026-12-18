@@ -115,7 +115,7 @@ export default async function ContactPage() {
         </section>
 
         {/* Full Enquiry Form */}
-        <PlanTrip />
+        <PlanTrip source="Contact page form" />
       </main>
       <Footer />
       <FloatingContact />

@@ -16,7 +16,10 @@ const inputClass =
  * Public enquiry form used on the Home and Contact pages.
  * Saves enquiries directly to PostgreSQL via POST /api/enquiries.
  */
-export function PlanTrip({ defaultInterests = ["Trekking"] }: { defaultInterests?: string[] } = {}) {
+export function PlanTrip({
+  defaultInterests = ["Trekking"],
+  source = "Website form",
+}: { defaultInterests?: string[]; source?: string } = {}) {
   const site = useSite();
   const [picked, setPicked] = useState<string[]>(defaultInterests);
   const [sent, setSent] = useState(false);
@@ -51,7 +54,7 @@ export function PlanTrip({ defaultInterests = ["Trekking"] }: { defaultInterests
           dates: dates || undefined,
           travellers: travellersRaw ? Number.parseInt(travellersRaw, 10) : undefined,
           message: message || undefined,
-          source: "Website form",
+          source,
         }),
       });
 

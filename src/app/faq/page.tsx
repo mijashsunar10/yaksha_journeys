@@ -37,7 +37,7 @@ export default function FaqPage() {
             </div>
           ))}
         </section>
-        <PlanTrip />
+        <PlanTrip source="FAQ page form" />
       </main>
       <Footer />
       <FloatingContact />

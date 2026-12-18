@@ -182,7 +182,7 @@ export function TripPlanner({ allPackages }: { allPackages: PackageItem[] }) {
           dates: season,
           travellers,
           message: buildBrief(),
-          source: "Website form",
+          source: "Plan My Trip page",
         }),
       });
 

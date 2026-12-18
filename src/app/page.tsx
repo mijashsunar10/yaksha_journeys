@@ -22,7 +22,7 @@ export default function Home() {
         <WhyUs />
         <VisaFlights />
         <Testimonials />
-        <PlanTrip />
+        <PlanTrip source="Home page form" />
       </main>
       <Footer />
       <FloatingContact />

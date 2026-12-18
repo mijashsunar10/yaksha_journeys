@@ -1,4 +1,5 @@
-import { getPackages } from "@/lib/public-data";
+import { getCollections, getPackages } from "@/lib/public-data";
+import { SEARCH_PAGES, type SearchItem } from "@/lib/search-pages";
 import { HeroSearch } from "./HeroSearch";
 import { HeroSlideshow } from "./HeroSlideshow";
 import { HeroVideo } from "./HeroVideo";
@@ -11,13 +12,26 @@ import { HeroVideo } from "./HeroVideo";
 const HERO_BACKGROUND = "video" as "photos" | "video";
 
 export async function Hero() {
-  const searchItems = (await getPackages()).map(({ slug, title, regionLabel, category, duration }) => ({
-    slug,
-    title,
-    regionLabel,
-    category,
-    duration,
-  }));
+  const [packages, collections] = await Promise.all([getPackages(), getCollections()]);
+  const allItems: SearchItem[] = [
+    ...SEARCH_PAGES,
+    ...collections.map((c) => ({
+      href: `/${c.category}/${c.slug}`,
+      title: c.title,
+      subtitle: c.subtitle,
+      kind: "Section" as const,
+    })),
+    ...packages.map((p) => ({
+      href: `/trips/${p.slug}`,
+      title: p.title,
+      subtitle: p.regionLabel,
+      meta: p.duration,
+      keywords: p.category.replace("-", " "),
+      kind: "Trip" as const,
+    })),
+  ];
+  // Drop duplicates (e.g. the Heli Tours page is also a collection).
+  const searchItems = allItems.filter((item, i) => allItems.findIndex((x) => x.href === item.href) === i);
   return (
     <section className="relative isolate h-[100svh] min-h-[640px] overflow-hidden bg-brand-ink">
       {HERO_BACKGROUND === "video" ? <HeroVideo /> : <HeroSlideshow />}

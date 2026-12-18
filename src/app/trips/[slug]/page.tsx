@@ -22,6 +22,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { LineHeading } from "@/components/trips/LineHeading";
 import { PackageCard } from "@/components/trips/PackageCard";
+import { TripBookingForm } from "@/components/trips/TripBookingForm";
 import { FaqList } from "@/components/ui/FaqList";
 import { categoryFaqs } from "@/data/faqs";
 import { categoryPages } from "@/data/catalog";
@@ -222,7 +223,7 @@ async function TripDetailContent({ params }: { params: Promise<{ slug: string }>
             </div>
 
             {/* Right Sticky Booking / Enquiry Card */}
-            <aside className="rounded-3xl border border-brand-purple/15 bg-white p-6 shadow-[0_14px_40px_-15px_rgba(90,31,140,0.2)] lg:sticky lg:top-24 sm:p-7">
+            <aside className="rounded-3xl border border-brand-purple/15 bg-white p-6 shadow-[0_14px_40px_-15px_rgba(90,31,140,0.2)] lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto sm:p-7">
               {trip.priceFrom > 0 ? (
                 <>
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Starting From</p>
@@ -254,11 +255,21 @@ async function TripDetailContent({ params }: { params: Promise<{ slug: string }>
                 >
                   <FaWhatsapp className="text-lg" /> Enquire on WhatsApp
                 </a>
+                <TripBookingForm
+                  tripTitle={`${trip.title} (${trip.duration})`}
+                  interest={
+                    trip.category === "kailash-yatra"
+                      ? "Kailash Yatra"
+                      : trip.category === "nepal-tours"
+                        ? "Nepal Tour"
+                        : "Trekking"
+                  }
+                />
                 <a
                   href={`mailto:${site.email}?subject=${encodeURIComponent(`Trip Enquiry: ${trip.title}`)}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-purple to-brand-purple-light px-5 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:from-brand-purple-dark hover:to-brand-purple"
+                  className="flex w-full items-center justify-center gap-2 text-xs font-semibold text-slate-500 hover:text-brand-purple"
                 >
-                  <LuMail className="text-base" /> Request Custom Quote
+                  <LuMail className="text-sm" /> or email {site.email}
                 </a>
               </div>
 
