@@ -1,7 +1,8 @@
 /**
  * Adds the itineraries the client sent (Dec 2026): 3 Kailash packages, Damodar Kunda,
  * Nepal tours from "Nepal Tours & Trekking Itineraries.docx", and the Heli Tours section.
- * Safe to re-run: existing packages/collections are left untouched (admin edits are kept).
+ * Safe to re-run: existing packages/collections are left untouched (admin edits are kept),
+ * except the 5 treks below, whose day-by-day itinerary is replaced once with the doc's version.
  *   npx tsx prisma/add-client-content.ts
  */
 import "dotenv/config";
@@ -142,6 +143,15 @@ const packages: P[] = [
     highlights: ["Muktinath Temple and the 108 waterspouts", "Helicopter to Damodar Kunda for a holy dip", "Manakamana Devi by cable car", "Pashupatinath, Boudhanath and Budhanilkantha"],
   },
   {
+    key: "damodar_heli_pokhara", slug: "damodar-kund-heli-pilgrimage", category: T, collectionSlug: "pilgrimage", extraCollections: ["heli-tours"],
+    title: "Damodar Kund Heli Pilgrimage from Pokhara", regionLabel: "Kathmandu · Pokhara · Damodar Kund",
+    duration: "6 days", ascent: "Pilgrimage tour", distance: "Drive, flight & chartered helicopter",
+    ...tour, maxAltitude: "5,400 m (Damodar Kund)", difficulty: Difficulty.Easy, priceFrom: 0, bestSeason: "April – November",
+    image: "/images/trips/annapurna.webp", badge: "Helicopter",
+    summary: "A short pilgrimage to the sacred lakes of Damodar Kund in Upper Mustang by chartered helicopter from Pokhara, with Manakamana Devi, Pokhara's lakeside temples and Kathmandu's great shrines.",
+    highlights: ["Chartered helicopter from Pokhara to Damodar Kund", "Manakamana Devi by cable car", "Taal Barahi Temple by boat on Phewa Lake", "Pashupatinath, Boudhanath and Budhanilkantha"],
+  },
+  {
     key: "damodar_trek", slug: "damodar-kunda-trek", category: T, collectionSlug: "pilgrimage",
     title: "Damodar Kunda Trek", regionLabel: "Pokhara · Jomsom · Muktinath · Ghara · Damodar Kunda",
     duration: "9 days", ascent: "Drive, horseback & trek", distance: "Private 4WD with oxygen",
@@ -271,6 +281,27 @@ async function main() {
     added++;
   }
 
+  // Treks from "Nepal Tours & Trekking Itineraries.docx" (Itinerary 12-16): use the doc's full
+  // day-by-day plan. Runs once: skipped when the day count already matches the doc.
+  const docTreks: [string, Key][] = [
+    ["everest-base-camp-trek", "ebc"],
+    ["annapurna-base-camp-trek", "abc"],
+    ["manaslu-circuit-trek", "manaslu"],
+    ["mardi-himal-trek", "mardi"],
+    ["langtang-valley-trek", "langtang"],
+  ];
+  let treksUpdated = 0;
+  for (const [slug, key] of docTreks) {
+    const p = await prisma.package.findUnique({ where: { slug }, select: { itinerary: true } });
+    const itinerary = it(key);
+    if (!p || (Array.isArray(p.itinerary) && p.itinerary.length === itinerary.length)) continue;
+    await prisma.package.update({
+      where: { slug },
+      data: { itinerary, duration: `${itinerary.length} days`, days: itinerary.length },
+    });
+    treksUpdated++;
+  }
+
   // Existing Kailash helicopter packages also appear under Heli Tours.
   for (const slug of ["kailash-helicopter-tour", "kailash-charan-sparsh-helicopter"]) {
     const p = await prisma.package.findUnique({ where: { slug }, select: { extraCollections: true } });
@@ -292,7 +323,7 @@ async function main() {
     });
   }
 
-  console.log(`Collections ready: ${collections.length}. Packages added: ${added} (of ${packages.length}).`);
+  console.log(`Collections ready: ${collections.length}. Packages added: ${added} (of ${packages.length}). Treks updated from doc: ${treksUpdated}.`);
 }
 
 main()

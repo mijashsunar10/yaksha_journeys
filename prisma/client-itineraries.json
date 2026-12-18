@@ -1,676 +1,1045 @@
 {
- "buddhist": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu Arrival",
-    "detail": "Arrival at Kathmandu and evening Kora (circumambulation) of the Boudhhanath Stupa. The atmosphere is at its most spiritual as lamps are lit and mantras are chanted."
-   },
-   {
-    "day": "Day 2",
-    "title": "Enlightenment Caves & Fly to Lumbini",
-    "detail": "Drive to Pharping. Visit the Asura Cave and Yanglesho Cave, where Guru Rinpoche meditated. It is considered a \"second Bodh Gaya\" by many practitioners. Late Afternoon: Take a short 35-minute flight from Kathmandu to Bhairahawa (Lumbini)."
-   },
-   {
-    "day": "Day 3",
-    "title": "The Birthplace of the Buddha",
-    "detail": "Morning: Enter the Lumbini Sacred Garden. Visit the Maya Devi Temple, which houses the marker stone of the Buddha's birth, Pushkarini pond, World Peace Pagoda and the Ashoka Pillar. & Explore the Monastic Zone, featuring temples built by Buddhist nations (Thailand, Japan, China, Vietnam, etc.). Afternoon: Drive to Tilaurakot (Kapilvastu). Walk through the ruins of the ancient Shakya palace where Siddhartha spent his first 29 years. Also Visit Ramagrama Stupa, the only stupa containing the original, undisturbed relics of the Buddha (guarded, as legend says, by a dragon/serpent)."
-   },
-   {
-    "day": "Day 4",
-    "title": "The Swayambhunath Stupa & Newar Art",
-    "detail": "Fly back to Kathmandu. Visit Swayambhunath (Monkey Temple). Located on a hilltop, it is one of the oldest shrines in Nepal & Explore Patan, specifically the Hiranya Varna Mahavihar (Golden Temple). This 12th-century Newari monastery is a masterpiece of bronze and gold crafts."
-   },
-   {
-    "day": "Day 5",
-    "title": "Namo Buddha (The Great Compassion)",
-    "detail": "Drive to Namo Buddha (approx. 2 hours). This is the site where, in a previous life, the Buddha (as Prince Mahasattva) offered his body to a starving tigress and her cubs & Visit the Thrangu Tashi Yangtse Monastery, participate in afternoon prayers, and enjoy the panoramic Himalayan views."
-   },
-   {
-    "day": "Day 6",
-    "title": "Leisure Day",
-    "detail": "Day is free for shopping, exploring local culture & personal activities."
-   },
-   {
-    "day": "Day 7",
-    "title": "Farewell",
-    "detail": "Transfer to the international airport for your final departure."
-   }
-  ]
- },
- "bandipur": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Arrival in Kathmandu",
-    "detail": "Afternoon: Arrive at Tribhuvan International Airport and transfer to your hotel (typically in Thamel). Sightseeing: Visit Swayambhunath Stupa. It sits on a hilltop offering a 360-degree view of the Kathmandu Valley. Evening: Walk through the narrow alleys of Thamel for your first taste of Nepali cuisine (Thakali Set or MoMo)."
-   },
-   {
-    "day": "Day 2",
-    "title": "Kathmandu to Bandipur (The Living Museum)",
-    "detail": "Morning: Depart for Bandipur (approx. 4–5 hours’ drive). The route follows the scenic Prithvi Highway along the Trishuli River. Afternoon: Reach Bandipur, a beautifully preserved hilltop settlement. Unlike most towns, Bandipur is vehicle-free in its main bazaar, retaining an 18th-century atmosphere. Evening: Walk to Tundikhel, an open meadow that offers a panoramic view of the Himalayan range (Dhaulagiri, Annapurna, and Manaslu)."
-   },
-   {
-    "day": "Day 3",
-    "title": "Bandipur - Caves and Culture",
-    "detail": "Morning: Hike down to Siddha Gufa, the largest cave in Nepal. The hike takes about 1.5 hours through lush forests. The cave is famous for its impressive stalactites and stalagmites. Afternoon: Return to the village. Visit the Bandipur Boudha Gumba, a peaceful monastery at the peak of Bandipur Bazar, and the Khadga Devi Temple, which is highly revered by the local Newar community. Later Drive to Pokhara (2.5 to 3 hours)"
-   },
-   {
-    "day": "Day 4",
-    "title": "Pokhara - Mountains and Waterfalls",
-    "detail": "Early Morning: Drive to Sarangkot (30 mins) for a world-class sunrise over the Annapurna Massif and Machhapuchhre (Fishtail) mountain. Late Morning: Visit the World Peace Pagoda (Shanti Stupa), which overlooks the lake and the city. Afternoon: See the dramatic Davis Falls and the nearby Gupteshwor Mahadev Cave, an underground shrine dedicated to Lord Shiva & Take a wooden boat ride to the Tal Barahi Temple, located on an island in the middle of the lake."
-   },
-   {
-    "day": "Day 5",
-    "title": "Pokhara to Kathmandu (Fly)",
-    "detail": "Fly to Kathmandu. Visit: Kathmandu Durbar square (UNESCO world heritage), Narayanhithi Royal Palace Museum, Bhimsen Tower (Dharahara)."
-   },
-   {
-    "day": "Day 6",
-    "title": "Departure",
-    "detail": "Transfer to the airport for your flight home."
-   }
-  ]
- },
- "kalinchowk": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu – Kuri village.",
-    "detail": "Drive towards Kuri Village. Lunch: Stop at Sukute Beach or Khadichaur for a fresh river-side lunch. Late Afternoon: Arrive at Kuri Village. The village is famous for its colorful stone-roofed houses nestled in a valley. Evening: Enjoy a Campfire and a warm dinner. It gets very cold here, so enjoy the traditional \"Kuri fireplace\" in your hotel."
-   },
-   {
-    "day": "Day 2",
-    "title": "Kalinchowk cable car ride.",
-    "detail": "Early Morning: Head to the Kalinchowk Cable Car Station. Morning: Reach the Kalinchowk Bhagwati Temple. Spend time soaking in the 360-degree Himalayan views. You can see the Everest range on a clear day. Afternoon: Drive down to Charikot (the district headquarters). Visit the Dolakha Bhimsen Temple, one of the oldest and most culturally significant temples in the region. Drive back to Kathmandu (approx. 5–6 hours)."
-   },
-   {
-    "day": "Day 3",
-    "title": "Departure",
-    "detail": "Drive towards airport for the final departure."
-   }
-  ]
- },
- "muktinath": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Arrival in Kathmandu",
-    "detail": "Arrival at Tribhuvan International Airport, traditional welcome & transfer to hotel. Overnight stay in Kathmandu"
-   },
-   {
-    "day": "Day 2",
-    "title": "Kathmandu-Pokhara",
-    "detail": "Drive to Pokhara (210km, 07 hrs). Enroute visit: Manakamana Devi Temple by Cable car. Overnight stay in Pokhara"
-   },
-   {
-    "day": "Day 3",
-    "title": "Pokhara-Jomsom (Fly)",
-    "detail": "Fly to Jomsom. Explore Jomsom town and visit: Kali Gandaki River & Muktinath Temple for darshan/Puja. Overnight stay in Jomsom"
-   },
-   {
-    "day": "Day 4",
-    "title": "Jomsom-Pokhara (Fly)",
-    "detail": "Fly to Pokhara and. Visit: Taal Barahi Temple, Boating on Fewa Lake, Gupteshwor Mahadev Cave, Davis Fall, Bindavasini Temple. Overnight stay in Pokhara"
-   },
-   {
-    "day": "Day 5",
-    "title": "Pokhara-Kathmandu (Fly)",
-    "detail": "Fly back to Kathmandu and visit: Pashupatinath Temple (sacred Hindu temple), Boudhhanath Stupa (one of the largest stupas in the world, Swayambhunath (The Monkey Temple) and Jalanarayan Temple (Sleeping Vishnu in water). Overnight stay in Kathmandu"
-   },
-   {
-    "day": "Day 6",
-    "title": "Departure",
-    "detail": "Check-out from hotel, Transfer to airport, Departure with beautiful memories of Nepal."
-   }
-  ]
- },
- "golden": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Arrival in Kathmandu",
-    "detail": "Arrival at Tribhuvan International Airport, traditional welcome & transfer to hotel. Overnight stay in Kathmandu."
-   },
-   {
-    "day": "Day 2",
-    "title": "Kathmandu-Chitwan",
-    "detail": "Drive to Chitwan (180 km, 6 hours). Evening sunset view & Tharu cultural show. Overnight In Chitwan."
-   },
-   {
-    "day": "Day 3",
-    "title": "Chitwan- Pokhara",
-    "detail": "Morning: Elephant safari or Jeep Safari in Chitwan National Park. Drive to Pokhara (160 km, 5 hours). Overnight in Pokhara."
-   },
-   {
-    "day": "Day 4",
-    "title": "Pokhara sightseeing",
-    "detail": "Early Morning Visit: Sarangkot hills for sunrise view of the Himalayas. After breakfast Visit: Taal Barahi Temple by Boating on Fewa Lake, Gupteshwor Mahadev Cave, Davis Fall, Bindavasini Temple. Afternoon visit: World peace Pagoda & Pumdikot (Largest Shiva Statue). Overnight stay in Pokhara"
-   },
-   {
-    "day": "Day 5",
-    "title": "Pokhara-Kathmandu",
-    "detail": "Drive to Kathmandu (210 km, 7 hours). Enroute visit: Manakamana Devi Temple by cable car. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 6",
-    "title": "Kathmandu Sightseeing",
-    "detail": "Highlights: Pashupatinath Temple (sacred Hindu temple), Boudhhanath Stupa (one of the largest stupas in the world, Swayambhunath (Monkey Temple), Jalanarayan Temple (Sleeping Vishnu in the Pond). Overnight stay in Kathmandu"
-   },
-   {
-    "day": "Day 7",
-    "title": "Departure",
-    "detail": "Check-out from hotel, Transfer to airport, Departure with beautiful memories of Nepal"
-   }
-  ]
- },
- "ghandruk": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Arrival Kathmandu-Pokhara (Flight)",
-    "detail": "Upon arrival at Kathmandu Airport, transfer to domestic airport. Fly to Pokhara. After arrival at Pokhara Airport. you will be greeted and assisted by our representative. After completing your custom formalities. Transfer to Hotel for check-in. Overnight in Pokhara Hotel."
-   },
-   {
-    "day": "Day 2",
-    "title": "Pokhara – Ghandruk (Drive)",
-    "detail": "After breakfast, Drive to Ghandruk (57 km,2 hrs). Ghandruk is famous for its history, customs, and rituals of the Gurung people, terraced fields, rhododendron forests, and stunning views of the Annapurna mountain range, Dhaulagiri and Machhapuchhre (Fishtail). Overnight on Guest house in Ghandruk (Camp stay: Subject to availability)."
-   },
-   {
-    "day": "Day 3",
-    "title": "Ghandruk-Pokhara (Drive)",
-    "detail": "After breakfast, drive to Pokhara. Visit Devi's Fall, Gupteshwor Mahadev Cave, boating on Fewa Lake to visit Tal Barahi Temple, and Bindavasini Temple. Rest of the day free for leisure. Overnight stay at Pokhara Hotel."
-   },
-   {
-    "day": "Day 4",
-    "title": "Pokhara – Kathmandu (Fly)",
-    "detail": "After breakfast, transfer to Pokhara Airport for your scenic flight to Kathmandu. Upon arrival, transfer to the hotel and check in. Later, proceed for sightseeing tour covering Guhyeswari Temple (Shakti Peeth), Pashupatinath Temple, Jalanarayan Temple (Sleeping Vishnu), and Swoyambhunath Stupa (Monkey Temple). Overnight stay at hotel in Kathmandu."
-   },
-   {
-    "day": "Day 5",
-    "title": "Departure",
-    "detail": "After breakfast, transfer to Tribhuvan International airport for your onward journey with beautiful memories of Nepal."
-   }
-  ]
- },
- "nepal9": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Gorakhpur- Bhairahawa",
-    "detail": "Pickup from Gorakhpur Airport/Railway station Drive to Lumbini (125 km, 3-4 hours). Visit MayaDevi Temple (Birthplace of Gautam Buddha), Pushkarini Pond & Ashoka Pillar. Overnight in Bhairahawa."
-   },
-   {
-    "day": "Day 2",
-    "title": "Bhairahawa-Pokhara (By Flight)",
-    "detail": "Fly to Pokhara. Visit: Taal Barahi Temple via boat ride, Gupteshwor Mahadev, Devi’s Fall & Bindavasini Temple. Overnight in Pokhara."
-   },
-   {
-    "day": "Day 3",
-    "title": "Pokhara-Chitwan",
-    "detail": "Drive to Chitwan (142 km, 4 hours). Evening sunset view & Tharu cultural show. Overnight In Chitwan."
-   },
-   {
-    "day": "Day 4",
-    "title": "Chitwan National Park",
-    "detail": "Today’s highlights: Elephant/ Jeep Safari, Canoeing in Rapti river. Jungle walk & Elephant breeding center."
-   },
-   {
-    "day": "Day 5",
-    "title": "Chitwan- Kathmandu",
-    "detail": "Morning: Bird watching Drive to Kathmandu (150 km, 6 hours). Enroute visit: Manakamana Devi Temple By cable car. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 6",
-    "title": "Kathmandu Sightseeing",
-    "detail": "Highlights: Pashupatinath Temple, Boudhhanath stupa (Largest spherical shrine), Jalanarayan temple (sleeping Vishnu in pond), Swayambhunath Stupa (The Monkey Temple). Overnight In Kathmandu."
-   },
-   {
-    "day": "Day 7",
-    "title": "Bhaktapur Sightseeing",
-    "detail": "Highlights: Bhaktapur Durbar Square (UNESCO world heritage) & Doleshwor Mahadev (Head of Kedarnath). Evening is free to explore local culture. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 8",
-    "title": "Kathmandu- Janakpur (By Flight)",
-    "detail": "Fly to Janakpur. Visit: Janaki temple, Vivah Mandap, Ganga Sagar, Ram Mandir, Dhanushdham & Explore Mithila culture. Overnight in Janakpur."
-   },
-   {
-    "day": "Day 9",
-    "title": "Janakpur – Darbhanga (Departure)",
-    "detail": "Drive to Darbhanga (79 km, 3 hours). Drop at the Airport/ Railway station."
-   }
-  ]
- },
- "nagarkot": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu Arrival – Nagarkot",
-    "detail": "Arrive at Kathmandu and transfer to Nagarkot for the sunset view. Enroute: Bhaktapur Durbar Square."
-   },
-   {
-    "day": "Day 2",
-    "title": "Nagarkot- Chandragiri",
-    "detail": "Early sunrise view from Nagarkot and Drive to Chandragiri Hills. Visit Temple of Baleshwar Mahadev by cable car. Also Visit Swayambhunath stupa and Jalanarayan Temple."
-   },
-   {
-    "day": "Day 3",
-    "title": "Departure",
-    "detail": "Visit Pashupatinath Temple & Guhyeswari Temple. Later drop at the airport for the final departure."
-   }
-  ]
- },
- "halesi": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu Arrival",
-    "detail": "Arrive at Tribhuvan International airport. Complete custom and drive towards hotel for check in. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 2",
-    "title": "Kathmandu – Halesi Mahadev (Distance: 280 km | Drive: 8–9 hours)",
-    "detail": "Early morning departure from Kathmandu by private vehicle. Drive via Dhulikhel – Sindhuli – Ghurmi – Halesi, enjoying scenic hills, rivers, and local villages. Overnight in Halesi."
-   },
-   {
-    "day": "Day 3",
-    "title": "Halesi Mahadev – Local Exploration – Return toward Kathmandu",
-    "detail": "Early morning: Arrival at Halesi Mahadev Temple, one of the most sacred pilgrimage sites for Hindus, Buddhists, and Kirats. Ritual bath, puja, and darshan at the temple. Visit nearby sacred caves and surrounding viewpoints. Breakfast at the hotel. Begin return journey toward Kathmandu. Overnight stay at hotel in Kathmandu."
-   },
-   {
-    "day": "Day 4",
-    "title": "Kathmandu – Departure",
-    "detail": "Breakfast at the hotel. Visit Pashupatinath Temple & Guhyeswari Temple. Transfer to airport for final departure. Tour ends with spiritual fulfillment and cherished memories."
-   }
-  ]
- },
- "bardia": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Arrive at Kathmandu",
-    "detail": "Upon arrival at Kathmandu Airport, you will be greeted and assisted by our Representative.  After completing your custom formalities. Then transfer to the hotel for check-in. Later visit, Kathmandu Durbar square & Swoyambhunath stupa. Overnight in Kathmandu Hotel."
-   },
-   {
-    "day": "Day 2",
-    "title": "Kathmandu-Nepalgunj (fly)- Bardia (Drive)",
-    "detail": "Morning after breakfast, fly to Nepalgunj and drive to the hotel. Scenic drive from Nepalgunj airport to Bardia National Park (Thakudwara), Arrive in the lodge sometime today. In the afternoon, discover Tharu life and culture with a guided walk from the lodge through neighboring villages and farmland."
-   },
-   {
-    "day": "Day 3",
-    "title": "Explore Bardia",
-    "detail": "Full day guided Jungle Walk taking in various areas in the park and targeting different species. Packed lunch included."
-   },
-   {
-    "day": "Day 4",
-    "title": "Explore Bardia",
-    "detail": "Full day Guided Jeep Safari, visiting areas of the park you didn't reach during the jungle walk."
-   },
-   {
-    "day": "Day 5",
-    "title": "Explore Bardia",
-    "detail": "Full day jeep safari or the Jungle walk as per your choice"
-   },
-   {
-    "day": "Day 6",
-    "title": "Explore Bardia",
-    "detail": "Full day Rafting from Karnali Chisapani in slow stream nearby Bardia National Park as Canoeing program is not available. Overnight in Bardia."
-   },
-   {
-    "day": "Day 7",
-    "title": "Bardiya-Nepalgunj (Drive)- Kathmandu (Fly)",
-    "detail": "Early morning bird watching walk outside the park followed by free time to relax or explore the surrounding village. After breakfast, drive to Nepalgunj and take a flight back to Kathmandu. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 8",
-    "title": "Departure",
-    "detail": "After breakfast, head towards the international airport for the final departure."
-   }
-  ]
- },
- "damodar_heli": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu (Arrival)",
-    "detail": "Arrive at Tribhuvan International airport. Complete custom formalities. Check into the hotel. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 2",
-    "title": "Kathmandu- Pokhara (Drive)",
-    "detail": "Drive to Pokhara (210 km, 7 hours). Enroute: Manakamana Devi Temple via Cable car. Overnight in Pokhara."
-   },
-   {
-    "day": "Day 3",
-    "title": "Pokhara-Jomsom (Fly)-Muktinath (Drive)-Jomsom",
-    "detail": "Fly to Jomsom (25 mins), Drive to Muktinath Temple by Jeep. Muktinath is the god of Salvation. Have a holy bath at 108 waterspouts, worship and have a darshan. Drive back to Jomsom. Overnight in Jomsom."
-   },
-   {
-    "day": "Day 4",
-    "title": "Damodar Kunda -Jomsom (Heli)-Pokhara (Flight)",
-    "detail": "Prepare for the helicopter ride to Damodar Kunda. Fly To Damodar Kunda by chartered helicopter (3 people in 1 helicopter). Take a dip in the pond, complete rituals and fly back to Jomsom by heli and take a flight to Pokhara. Later Visit: Taal Barahi Temple via boat ride, Gupteshwor Mahadev, Devi’s Fall & Bindavasini Temple. Overnight in Pokhara."
-   },
-   {
-    "day": "Day 5",
-    "title": "Pokhara-Kathmandu (Fly) & Sightseeing",
-    "detail": "Fly to Kathmandu. Visit: Pashupatinath Temple, Boudhhanath stupa (Largest spherical shrine), Jalanarayan temple (sleeping Vishnu in pond), Swayambhunath Stupa (The Monkey Temple). Overnight In Kathmandu."
-   },
-   {
-    "day": "Day 6",
-    "title": "Kathmandu (Departure)",
-    "detail": "Drive to International airport for the final departure."
-   }
-  ]
- },
- "damodar_trek": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Arrival Kathmandu- Pokhara (Fly)",
-    "detail": "Arrive at Kathmandu. Complete custom and meet with our representatives. Then Transfer to Domestic terminal to take a flight to Pokhara. Arrive at Pokhara. Check into the hotel. Overnight in Pokhara."
-   },
-   {
-    "day": "Day 2",
-    "title": "Pokhara – Jomsom (Drive) (160 km 5/6 hrs)",
-    "detail": "After breakfast, Visit: Devis Falls, Gupteshwor Mahadev Cave, Boating on Fewa Lake to visit Taal Barahi Temple and Bindavasini Temple. Later drive to Jomsom (a Mix of blacktop and offroad). En route to Galeshwor Dham. After reaching Jomsom transfer to the hotel. Overnight in Jomsom."
-   },
-   {
-    "day": "Day 3",
-    "title": "Jomsom-Muktinath-Ghara",
-    "detail": "Early morning: Drive to Muktinath station (about 20 km, 1 hr. drive). Get off from the vehicle and walk (30/40 mins) to Muktinath Temple or You can take a pony ride.  Arrive at the Temple. Muktinath is the God of Salvation. It holds great significance for all spiritual people in the south Asian subcontinent. Have darshan and worship, walk back to Jeep station and continue drive towards Ghara (a peaceful village where you rest before your biggest challenge) via Tsarang (Home to Monasteries and stone walls). Overnight in Ghara."
-   },
-   {
-    "day": "Day 4",
-    "title": "Ghara- Hemathati-Damodar Kunda (4,870-5400 m).",
-    "detail": "Drive towards Hemathati and Begin the journey towards the sacred Damodar Kunda by horseback and trekking (6-8 hours). Explore the sacred lakes, perform prayers and religious rituals, and enjoy the peaceful surroundings. Overnight in Ashram at Damodar Kunda."
-   },
-   {
-    "day": "Day 5",
-    "title": "Damodar Kunda- Hemathati-Tsarang (3560)",
-    "detail": "Return to Hemathati and Drive back to Tsarang (5-7 hours) and Arrive at Tsarang and explore the village, its historic monastery and traditional architecture. Overnight in Tsarang."
-   },
-   {
-    "day": "Day 6",
-    "title": "Tsarang-Pokhara",
-    "detail": "Drive back to Jomsom and Travel through the beautiful Mustang landscape, passing traditional villages and the Kali Gandaki Valley and Continue drive to Pokhara. Overnight in Pokhara."
-   },
-   {
-    "day": "Day 7",
-    "title": "Pokhara – Kathmandu (210 Km 7 hr.)",
-    "detail": "After breakfast, drive to Kathmandu En route visit Manakamana Temple by cable car.  After puja and darshan, we continue to drive to Kathmandu and transfer to a hotel for check-in. Overnight in Kathmandu Hotel."
-   },
-   {
-    "day": "Day 8",
-    "title": "Kathmandu Sightseeing",
-    "detail": "After having breakfast at the hotel drive to visit Pashupatinath Temple, Boudhhanath Stupa, Jalanarayan Temple (Sleeping Vishnu in water), Guhyeshowri Temple (Shakti Peeth). Overnight at a hotel in Kathmandu."
-   },
-   {
-    "day": "Day 9",
-    "title": "Departure",
-    "detail": "After breakfast, Head towards the International Airport for the final Departure."
-   }
-  ],
-  "included": [
-   "04 Night accommodation on Kathmandu and Pokhara on double/triple sharing basis with full board basis. (Breakfast, Lunch & Dinner)",
-   "04 Nights’ accommodation on Mustang region on sharing basis as advised with full board basis. (Breakfast, Lunch & Dinner)",
-   "Private 4-wheeler vehicle equipped with oxygen cylinders",
-   "Diamox",
-   "Upper Mustang Permit fee",
-   "ACAP fee",
-   "Kathmandu- Pokhara Air tickets",
-   "Horse ride fee at available places",
-   "Support and Guidance of sherpa staff"
-  ],
-  "excluded": [
-   "Manakamana Cable Car Fee",
-   "Monuments Entrance Fee",
-   "Anything not mentioned in the inclusion section"
-  ]
- },
- "kailash_kyirong": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu-Lhasa (Fly)",
-    "detail": "Pick up the group from Gongga International Airport, Lhasa. Transfer to hotel (3650M). Overnight in Lhasa."
-   },
-   {
-    "day": "Day 2",
-    "title": "Acclimatization in Lhasa",
-    "detail": "Full day acclimatization in Lhasa(3650M). Today you can visit: Sala Temple, Drepung Temple, Norbulingka, and Jokhang Temple. Overnight in Lhasa."
-   },
-   {
-    "day": "Day 3",
-    "title": "Lhasa-Shigatse",
-    "detail": "Drive to Shigatse (270 km, 6 hours). overnight in Shigatse (3850M)."
-   },
-   {
-    "day": "Day 4",
-    "title": "Shigatse-Saga",
-    "detail": "Drive to Saga (450 km, 7-8 hours) and stay overnight in Saga. (4510M)."
-   },
-   {
-    "day": "Day 5",
-    "title": "Saga-Mansarovar",
-    "detail": "Drive to Manasarovar, stay overnight at Manasarovar (4500M) or Hore town (4560M) near Manasarovar. Overnight in Mansarovar."
-   },
-   {
-    "day": "Day 6",
-    "title": "Mansarovar-Darchen",
-    "detail": "Manasarovar parikrama by environmental bus and head to Darchen. Stay overnight in Darchen (4560M)."
-   },
-   {
-    "day": "Day 7",
-    "title": "Darchen-Diraphuk",
-    "detail": "Drive to Yam Dwar (12KM from Darchen) and start to trek (12 km) to Dirapuk. Stay overnight at Dirapuk(4765M)."
-   },
-   {
-    "day": "Day 8",
-    "title": "Diraphuk-ZuthulPhuk",
-    "detail": "Continue Parikrama. Trek to Zuthul-Puk after passing Drolma la Pass (5610M). Below the Drolma la is the Gauri Kund. Stay overnight at Zuthul-Puk."
-   },
-   {
-    "day": "Day 9",
-    "title": "Zuthulphuk-Saga",
-    "detail": "Trek to near Darchen. Get in the vehicle and drive towards Saga. Stay overnight at Saga (4510M)."
-   },
-   {
-    "day": "Day 10",
-    "title": "Saga-Kyirong",
-    "detail": "Drive to Kyirong (about 105 km, 5 hours). Overnight in Kyirong."
-   },
-   {
-    "day": "Day 11",
-    "title": "Kyirong-Kathmandu",
-    "detail": "Drive to Rasuwagadhi border (40 km, 1 hour) Complete custom at the border. Drive to Kathmandu (156 km, 8 hrs). Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 12",
-    "title": "Kathmandu (Departure)",
-    "detail": "Drive to Tribhuvan International airport for the final departure."
-   }
-  ],
-  "included": [
-   "02 night’s accommodation in Kathmandu with all vegetarian meals (North/South Indian Food)",
-   "10 nights’ accommodation in Tibet with (North/South Indian Food)",
-   "All sightseeing & Transfers mentioned in the program by A/C vehicle",
-   "All equipment including oxygen cylinders, each vehicle oxygen pillow",
-   "Tibet Visa & Permit Fee",
-   "Services of an English-speaking guide in Tibet",
-   "Services of Sherpa staffs",
-   "Vegetarian hygienic meals, tea, coffee, milk every morning on Tibet   side, High altitude medicine",
-   "Down Jacket, Duffle bag & Bag pack"
-  ],
-  "excluded": [
-   "Any extra nights in hotels or guest house due to no flight operation because of bad weather conditions, strikes, natural calamities or any other unforeseeable reasons which are beyond our control",
-   "Travel Insurance",
-   "Yak/porters for personal use",
-   "Rescue, evacuation charge or any travel insurance",
-   "Extra cost because of separation from the main group or any kind of serious health condition",
-   "Flight or any costs To & From Kathmandu from your destination/ home town",
-   "Any other services which are not mentioned in inclusion section"
-  ]
- },
- "kailash_lhasa_ebc": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu – Lhasa (Flight)",
-    "detail": "After breakfast, transfer to Tribhuvan International Airport, Kathmandu, for your flight to Lhasa, the capital of Tibet. Enjoy spectacular aerial views of the Himalayan mountain range, weather permitting. Upon arrival at Lhasa Gonggar Airport, meet your Tibetan representative and transfer to your hotel. Check in and take adequate rest to acclimatize to the high altitude. The remainder of the day is free for relaxation. Avoid strenuous activities and drink plenty of water. Overnight: Hotel in Lhasa."
-   },
-   {
-    "day": "Day 2",
-    "title": "Lhasa Sightseeing – Potala Palace, Jokhang Temple & Barkhor Street",
-    "detail": "After breakfast, proceed for a full-day sightseeing tour of Lhasa. Potala Palace: Visit the magnificent former winter residence of the Dalai Lama, an iconic landmark of Tibet known for its impressive architecture, religious significance and panoramic views of Lhasa. Jokhang Temple: Explore one of the most sacred Buddhist temples in Tibet, attracting pilgrims from across the Tibetan Plateau. Barkhor Street: Walk around the traditional market and pilgrimage circuit surrounding Jokhang Temple. Experience Tibetan culture, local handicrafts, traditional shops and the spiritual atmosphere of the old city. Return to your hotel after sightseeing. Overnight: Hotel in Lhasa."
-   },
-   {
-    "day": "Day 3",
-    "title": "Lhasa Sightseeing – Drepung & Sera Monasteries",
-    "detail": "After breakfast, continue exploring the cultural and spiritual heritage of Lhasa. Drepung Monastery: Visit one of the largest and most historically significant monasteries in Tibet, once home to thousands of Buddhist monks. Sera Monastery: Explore this renowned monastery, particularly famous for its traditional monk debates, where monks engage in lively discussions on Buddhist philosophy. Return to your hotel. Spend the evening relaxing and preparing for the overland journey ahead. Overnight: Hotel in Lhasa."
-   },
-   {
-    "day": "Day 4",
-    "title": "Lhasa – Gyantse – Shigatse (Approx. 360 km)",
-    "detail": "After breakfast, begin your scenic drive towards Shigatse via Gyantse. En route, enjoy spectacular views of the Tibetan Plateau, beautiful mountain landscapes and traditional Tibetan villages. Visit Yamdrok Lake, one of Tibet's most beautiful turquoise lakes, subject to the route and sightseeing schedule. Continue towards Gyantse, where you can visit the famous Pelkor Chode Monastery and the historic Kumbum Stupa, subject to time and access. Proceed to Shigatse, the second-largest city in Tibet. Upon arrival, check in at your hotel and relax. Overnight: Hotel in Shigatse."
-   },
-   {
-    "day": "Day 5",
-    "title": "Shigatse – Everest Base Camp (Approx. 350 km | 6–7 Hours)",
-    "detail": "After breakfast, drive towards Everest Base Camp through the magnificent landscapes of the Tibetan Plateau. Enjoy breathtaking views of the Himalayan mountain range, traditional Tibetan settlements and spectacular high-altitude scenery. The journey offers opportunities to experience the unique beauty of the Everest region from the Tibetan side. Upon reaching Everest Base Camp (EBC), enjoy the incredible views of Mount Everest (Mount Qomolangma), weather permitting. Spend some time appreciating the magnificent surroundings and capturing memorable photographs. Overnight: Guesthouse near Everest Base Camp."
-   },
-   {
-    "day": "Day 6",
-    "title": "Everest Base Camp – Saga (Approx. 450 km | 6–7 Hours)",
-    "detail": "After breakfast, depart from Everest Base Camp and continue your journey towards Saga. Drive through the vast Tibetan Plateau, passing remote settlements, rugged mountain landscapes and expansive high-altitude valleys. Enjoy the spectacular natural scenery along the way. Arrive in Saga, a small town serving as an important stopover for pilgrims travelling towards Mount Kailash and Lake Mansarovar. Check in at your hotel and rest. Overnight: Hotel in Saga."
-   },
-   {
-    "day": "Day 7",
-    "title": "Saga – Lake Mansarovar (Approx. 450 km | 5–6 Hours)",
-    "detail": "After breakfast, begin your drive towards the sacred Lake Mansarovar. Enjoy the beautiful landscapes of western Tibet, with panoramic views of snow-capped mountains and vast open plains. As you approach the Mansarovar region, witness the magnificent scenery of the holy lake and the distant views of Mount Kailash, weather permitting. Upon arrival at Lake Mansarovar, experience the peaceful and spiritual atmosphere of this sacred destination. Spend time enjoying the surroundings and participating in religious activities as permitted. Overnight: Guesthouse near Lake Mansarovar."
-   },
-   {
-    "day": "Day 8",
-    "title": "Full Moon Puja at Lake Mansarovar – Drive to Darchen (Approx. 40 km)",
-    "detail": "Begin the day with the auspicious Full Moon Puja at the holy Lake Mansarovar. Spend time performing prayers, meditation and other religious rituals along the lakeshore. Pilgrims can experience the spiritual significance and peaceful environment of this sacred lake. After completing the puja and religious activities, proceed towards Darchen, the base town for the sacred Mount Kailash Parikrama (Kora). Upon arrival, check in at your accommodation and prepare for the challenging three-day Kailash Parikrama. Overnight: Hotel in Darchen."
-   },
-   {
-    "day": "Day 9",
-    "title": "Darchen – Yam Dwar – Dirapuk (Approx. 7 km by Bus + 18 km Trek)",
-    "detail": "After breakfast, proceed towards Yam Dwar, also known as the Gateway of Salvation, the traditional starting point of the Mount Kailash Parikrama. Perform prayers and seek blessings before beginning the sacred circumambulation of Mount Kailash. From Yam Dwar, begin your trek towards Dirapuk along the beautiful yet challenging trail. Enjoy spectacular views of Mount Kailash, particularly its magnificent northern face, as you approach Dirapuk. Upon reaching Dirapuk, check in at the local guesthouse and rest. Overnight: Guesthouse in Dirapuk."
-   },
-   {
-    "day": "Day 10",
-    "title": "Dirapuk – Dolma La Pass – Zutulphuk (Approx. 18 km Trek)",
-    "detail": "This is the most challenging and spiritually significant day of the Kailash Parikrama. Start early in the morning and begin the gradual ascent towards Dolma La Pass (approximately 5,630 metres), the highest point of the entire Parikrama. The trail is physically demanding due to the steep ascent, high altitude and rugged terrain. Along the way, you will pass the sacred Gauri Kund, also known as the Lake of Compassion, subject to trail conditions and visibility. After reaching Dolma La Pass, descend carefully towards Zutulphuk. The descent can be challenging, so proceed slowly and follow the guidance of your local support team. Upon arrival at Zutulphuk, check in at the guesthouse and rest after this demanding day. Overnight: Guesthouse in Zutulphuk."
-   },
-   {
-    "day": "Day 11",
-    "title": "Zutulphuk – Darchen (Approx. 9 km Trek)",
-    "detail": "After breakfast, begin the final stretch of the Mount Kailash Parikrama. The trail from Zutulphuk towards Darchen is relatively easier compared to the previous day, passing through beautiful valleys and scenic landscapes. Upon completing the final section, you will reach Darchen, marking the successful completion of the sacred three-day Mount Kailash Parikrama. Return to your hotel, relax and celebrate this spiritual achievement. Overnight: Hotel in Darchen."
-   },
-   {
-    "day": "Day 12",
-    "title": "Darchen – Saga (Approx. 385 km | 7–8 Hours)",
-    "detail": "After breakfast, depart from Darchen and drive towards Saga. Retrace your route across the spectacular Tibetan Plateau, enjoying the beautiful mountain scenery, open landscapes and traditional Tibetan settlements along the way. Upon arrival in Saga, check in at your hotel and relax after the long journey. Overnight: Hotel in Saga."
-   },
-   {
-    "day": "Day 13",
-    "title": "Saga – Kerung (Approx. 155 km | 4–5 Hours)",
-    "detail": "After breakfast, continue your journey towards Kerung, the Tibetan town near the Nepal–China border. Enjoy the changing landscapes as you gradually descend from the high-altitude Tibetan Plateau towards the Himalayan border region. Upon arrival in Kerung, check in at your hotel. Spend the rest of the day relaxing and preparing for the border crossing into Nepal. Overnight: Hotel in Kerung."
-   },
-   {
-    "day": "Day 14",
-    "title": "Kerung – Nepal",
-    "detail": "After breakfast, drive from Kerung towards the Nepal–China border and continue drive towards Kathmandu. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 15",
-    "title": "Departure",
-    "detail": "Drive towards International airport for the final departure."
-   }
-  ]
- },
- "kailash_heli": {
-  "itinerary": [
-   {
-    "day": "Day 1",
-    "title": "Kathmandu Arrival - Take Visa -Evening Shopping",
-    "detail": "Upon arrival at Kathmandu Airport, you will be greeted and assisted by our representative. After completing your custom formalities, transfer to hotel for check-in. Then take a visa for Kailash Mansarovar. Evening is free for shopping. Overnight stay in Kathmandu Hotel."
-   },
-   {
-    "day": "Day 2",
-    "title": "Kathmandu Sightseeing – Nepalgunj (Fly)",
-    "detail": "After Breakfast visit, Pashupatinath Temple, Guheshowri Temple (Shakti Peeth), Swoyambhunath Stupa (Monkey Temple) & Jalanarayan Temple (Sleeping Vishnu in the Water). Then drop to domestic airport to catch the flight of Nepalgunj. Overnight hotel in Nepalgunj."
-   },
-   {
-    "day": "Day 3",
-    "title": "Nepalgunj-Simikot (Fly)-Hilsa (Heli)-Taklakot (Drive)",
-    "detail": "Fly to Simikot (50 minutes) by aircraft. Fly (25 minutes) to Hilsa (3700m) by helicopter and drive (45 mins -1 hour) to Taklakot (3900 m). Overnight at Taklakot Hotel."
-   },
-   {
-    "day": "Day 4",
-    "title": "Taklakot (Rest Day)",
-    "detail": "This day is free for Acclimatization. You can walk around the city. Overnight at Taklakot hotel."
-   },
-   {
-    "day": "Day 5",
-    "title": "Taklakot-Mansarovar (4590 m)",
-    "detail": "Drive 2-3 hours to Lake Mansarovar. Start Parikrama of Mansarovar (105 Km) by vehicle. Later have a Holy Bath, Puja etc. Overnight at Mansarovar."
-   },
-   {
-    "day": "Day 6",
-    "title": "Mansarovar to Darchen.",
-    "detail": "Drive (35 km, 1 hour) to Darchen and visit Astha path (Optional: self). Overnight in Darchen."
-   },
-   {
-    "day": "Day 7",
-    "title": "Darchen- Yamdwar- Deraphuk (4890M)",
-    "detail": "Drive (7-8 km,20 mins) to Yamdwar and Trek (12 km, 7-8 hrs. to Deraphuk. Overnight in hotel at Deraphuk."
-   },
-   {
-    "day": "Day 8",
-    "title": "Zuthulphuk (4670M)",
-    "detail": "Today is the toughest day of entire yatra. Yatris need to trek about 22 km which covers initially 6 km uphill, later 6 km downhill and followed by 10 km plain road, total of 10-11 hours crossing through Dolma la Pass (5630M) and Gaurikund. Overnight in Guesthouse at Zuthulphuk."
-   },
-   {
-    "day": "Day 9",
-    "title": "Zuthulphuk-Darchen-Taklakot-Hilsa",
-    "detail": "After short Trek (8 km, 3 hrs.) and reach to the point where the coach will be waiting and we will drive to Darchen (3 km) and merge with other members waiting at Darchen and drive to Taklakot and Drive back to Hilsa. Overnight in Hilsa."
-   },
-   {
-    "day": "Day 10",
-    "title": "Hilsa–Simikot- Nepalgunj(fly)- Kathmandu (Fly)",
-    "detail": "Take a morning Flight to Simikot from Hilsa (Heli). Later fly to Nepalgunj and fly to Kathmandu via connecting flight. Overnight in Kathmandu."
-   },
-   {
-    "day": "Day 11",
-    "title": "Kathmandu (Departure)",
-    "detail": "After breakfast, drive to Tribhuvan International airport for the final departure."
-   }
-  ],
-  "included": [
-   "10 Nights’ accommodations as mentioned in the Itinerary",
-   "Only veg meals will be available",
-   "All internal Flights tickets (Nepalgunj – Simikot- Nepalgunj)",
-   "Simikot – Hilsa – Simikot by Helicopter",
-   "All sightseeing mentioned in the program by    A/C vehicle",
-   "All equipment including oxygen cylinders, each vehicle oxygen pillow",
-   "Chinese Visa & Permit Fee",
-   "Services of an English-speaking guide in Tibet",
-   "Services of Sherpa staffs with kitchen   equipment",
-   "Vegetarian hygienic meals, tea, coffee, etc. every morning on Tibet side, High altitude medicine (Diamox)",
-   "Down Jacket, Duffle bag & backpack"
-  ],
-  "excluded": [
-   "Any additional nights beyond 6 nights on Tibet and 4 nights in Nepal side for any reason, will be charged separately and must be paid by the guests to the guide/hotel at the spot",
-   "Travel Insurance (Mandatory), Rescue and Evacuation charge",
-   "Pony/porters for personal use which will cost 4000 yuan (approximately INR: 60000)",
-   "Darchen / Mansarovar Stay Supplement: Guests choosing to stay in Darchen instead of standard Parikrama guesthouses, or opting for Darchen/Taklakot instead of Mansarovar, must pay the additional hotel and accommodation costs (approximately INR 2100 per person per night). Any extra charges must be settled directly on the spot",
-   "Visit to Astha path will cost (approx. INR 7500-10500) directly payable to the Chinese Guide",
-   "If the condition arises to use express visa services due to the delays in issuance of permit or visa approval of the group (In less than 10 working days before the departure date), additional fee of INR 3600 will have to be borne by all the clients in the group",
-   "Extra cost because of separation from the main group or any kind of serious health conditions",
-   "Any other services which are not mentioned in inclusion section"
-  ]
- }
+  "buddhist": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu Arrival",
+        "detail": "Arrival at Kathmandu and evening Kora (circumambulation) of the Boudhhanath Stupa. The atmosphere is at its most spiritual as lamps are lit and mantras are chanted."
+      },
+      {
+        "day": "Day 2",
+        "title": "Enlightenment Caves & Fly to Lumbini",
+        "detail": "Drive to Pharping. Visit the Asura Cave and Yanglesho Cave, where Guru Rinpoche meditated. It is considered a \"second Bodh Gaya\" by many practitioners. Late Afternoon: Take a short 35-minute flight from Kathmandu to Bhairahawa (Lumbini)."
+      },
+      {
+        "day": "Day 3",
+        "title": "The Birthplace of the Buddha",
+        "detail": "Morning: Enter the Lumbini Sacred Garden. Visit the Maya Devi Temple, which houses the marker stone of the Buddha's birth, Pushkarini pond, World Peace Pagoda and the Ashoka Pillar. & Explore the Monastic Zone, featuring temples built by Buddhist nations (Thailand, Japan, China, Vietnam, etc.). Afternoon: Drive to Tilaurakot (Kapilvastu). Walk through the ruins of the ancient Shakya palace where Siddhartha spent his first 29 years. Also Visit Ramagrama Stupa, the only stupa containing the original, undisturbed relics of the Buddha (guarded, as legend says, by a dragon/serpent)."
+      },
+      {
+        "day": "Day 4",
+        "title": "The Swayambhunath Stupa & Newar Art",
+        "detail": "Fly back to Kathmandu. Visit Swayambhunath (Monkey Temple). Located on a hilltop, it is one of the oldest shrines in Nepal & Explore Patan, specifically the Hiranya Varna Mahavihar (Golden Temple). This 12th-century Newari monastery is a masterpiece of bronze and gold crafts."
+      },
+      {
+        "day": "Day 5",
+        "title": "Namo Buddha (The Great Compassion)",
+        "detail": "Drive to Namo Buddha (approx. 2 hours). This is the site where, in a previous life, the Buddha (as Prince Mahasattva) offered his body to a starving tigress and her cubs & Visit the Thrangu Tashi Yangtse Monastery, participate in afternoon prayers, and enjoy the panoramic Himalayan views."
+      },
+      {
+        "day": "Day 6",
+        "title": "Leisure Day",
+        "detail": "Day is free for shopping, exploring local culture & personal activities."
+      },
+      {
+        "day": "Day 7",
+        "title": "Farewell",
+        "detail": "Transfer to the international airport for your final departure."
+      }
+    ]
+  },
+  "bandipur": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival in Kathmandu",
+        "detail": "Afternoon: Arrive at Tribhuvan International Airport and transfer to your hotel (typically in Thamel). Sightseeing: Visit Swayambhunath Stupa. It sits on a hilltop offering a 360-degree view of the Kathmandu Valley. Evening: Walk through the narrow alleys of Thamel for your first taste of Nepali cuisine (Thakali Set or MoMo)."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu to Bandipur (The Living Museum)",
+        "detail": "Morning: Depart for Bandipur (approx. 4–5 hours’ drive). The route follows the scenic Prithvi Highway along the Trishuli River. Afternoon: Reach Bandipur, a beautifully preserved hilltop settlement. Unlike most towns, Bandipur is vehicle-free in its main bazaar, retaining an 18th-century atmosphere. Evening: Walk to Tundikhel, an open meadow that offers a panoramic view of the Himalayan range (Dhaulagiri, Annapurna, and Manaslu)."
+      },
+      {
+        "day": "Day 3",
+        "title": "Bandipur - Caves and Culture",
+        "detail": "Morning: Hike down to Siddha Gufa, the largest cave in Nepal. The hike takes about 1.5 hours through lush forests. The cave is famous for its impressive stalactites and stalagmites. Afternoon: Return to the village. Visit the Bandipur Boudha Gumba, a peaceful monastery at the peak of Bandipur Bazar, and the Khadga Devi Temple, which is highly revered by the local Newar community. Later Drive to Pokhara (2.5 to 3 hours)"
+      },
+      {
+        "day": "Day 4",
+        "title": "Pokhara - Mountains and Waterfalls",
+        "detail": "Early Morning: Drive to Sarangkot (30 mins) for a world-class sunrise over the Annapurna Massif and Machhapuchhre (Fishtail) mountain. Late Morning: Visit the World Peace Pagoda (Shanti Stupa), which overlooks the lake and the city. Afternoon: See the dramatic Davis Falls and the nearby Gupteshwor Mahadev Cave, an underground shrine dedicated to Lord Shiva & Take a wooden boat ride to the Tal Barahi Temple, located on an island in the middle of the lake."
+      },
+      {
+        "day": "Day 5",
+        "title": "Pokhara to Kathmandu (Fly)",
+        "detail": "Fly to Kathmandu. Visit: Kathmandu Durbar square (UNESCO world heritage), Narayanhithi Royal Palace Museum, Bhimsen Tower (Dharahara)."
+      },
+      {
+        "day": "Day 6",
+        "title": "Departure",
+        "detail": "Transfer to the airport for your flight home."
+      }
+    ]
+  },
+  "kalinchowk": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu – Kuri village.",
+        "detail": "Drive towards Kuri Village. Lunch: Stop at Sukute Beach or Khadichaur for a fresh river-side lunch. Late Afternoon: Arrive at Kuri Village. The village is famous for its colorful stone-roofed houses nestled in a valley. Evening: Enjoy a Campfire and a warm dinner. It gets very cold here, so enjoy the traditional \"Kuri fireplace\" in your hotel."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kalinchowk cable car ride.",
+        "detail": "Early Morning: Head to the Kalinchowk Cable Car Station. Morning: Reach the Kalinchowk Bhagwati Temple. Spend time soaking in the 360-degree Himalayan views. You can see the Everest range on a clear day. Afternoon: Drive down to Charikot (the district headquarters). Visit the Dolakha Bhimsen Temple, one of the oldest and most culturally significant temples in the region. Drive back to Kathmandu (approx. 5–6 hours)."
+      },
+      {
+        "day": "Day 3",
+        "title": "Departure",
+        "detail": "Drive towards airport for the final departure."
+      }
+    ]
+  },
+  "muktinath": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival in Kathmandu",
+        "detail": "Arrival at Tribhuvan International Airport, traditional welcome & transfer to hotel. Overnight stay in Kathmandu"
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu-Pokhara",
+        "detail": "Drive to Pokhara (210km, 07 hrs). Enroute visit: Manakamana Devi Temple by Cable car. Overnight stay in Pokhara"
+      },
+      {
+        "day": "Day 3",
+        "title": "Pokhara-Jomsom (Fly)",
+        "detail": "Fly to Jomsom. Explore Jomsom town and visit: Kali Gandaki River & Muktinath Temple for darshan/Puja. Overnight stay in Jomsom"
+      },
+      {
+        "day": "Day 4",
+        "title": "Jomsom-Pokhara (Fly)",
+        "detail": "Fly to Pokhara and. Visit: Taal Barahi Temple, Boating on Fewa Lake, Gupteshwor Mahadev Cave, Davis Fall, Bindavasini Temple. Overnight stay in Pokhara"
+      },
+      {
+        "day": "Day 5",
+        "title": "Pokhara-Kathmandu (Fly)",
+        "detail": "Fly back to Kathmandu and visit: Pashupatinath Temple (sacred Hindu temple), Boudhhanath Stupa (one of the largest stupas in the world, Swayambhunath (The Monkey Temple) and Jalanarayan Temple (Sleeping Vishnu in water). Overnight stay in Kathmandu"
+      },
+      {
+        "day": "Day 6",
+        "title": "Departure",
+        "detail": "Check-out from hotel, Transfer to airport, Departure with beautiful memories of Nepal."
+      }
+    ]
+  },
+  "golden": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival in Kathmandu",
+        "detail": "Arrival at Tribhuvan International Airport, traditional welcome & transfer to hotel. Overnight stay in Kathmandu."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu-Chitwan",
+        "detail": "Drive to Chitwan (180 km, 6 hours). Evening sunset view & Tharu cultural show. Overnight In Chitwan."
+      },
+      {
+        "day": "Day 3",
+        "title": "Chitwan- Pokhara",
+        "detail": "Morning: Elephant safari or Jeep Safari in Chitwan National Park. Drive to Pokhara (160 km, 5 hours). Overnight in Pokhara."
+      },
+      {
+        "day": "Day 4",
+        "title": "Pokhara sightseeing",
+        "detail": "Early Morning Visit: Sarangkot hills for sunrise view of the Himalayas. After breakfast Visit: Taal Barahi Temple by Boating on Fewa Lake, Gupteshwor Mahadev Cave, Davis Fall, Bindavasini Temple. Afternoon visit: World peace Pagoda & Pumdikot (Largest Shiva Statue). Overnight stay in Pokhara"
+      },
+      {
+        "day": "Day 5",
+        "title": "Pokhara-Kathmandu",
+        "detail": "Drive to Kathmandu (210 km, 7 hours). Enroute visit: Manakamana Devi Temple by cable car. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 6",
+        "title": "Kathmandu Sightseeing",
+        "detail": "Highlights: Pashupatinath Temple (sacred Hindu temple), Boudhhanath Stupa (one of the largest stupas in the world, Swayambhunath (Monkey Temple), Jalanarayan Temple (Sleeping Vishnu in the Pond). Overnight stay in Kathmandu"
+      },
+      {
+        "day": "Day 7",
+        "title": "Departure",
+        "detail": "Check-out from hotel, Transfer to airport, Departure with beautiful memories of Nepal"
+      }
+    ]
+  },
+  "ghandruk": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival Kathmandu-Pokhara (Flight)",
+        "detail": "Upon arrival at Kathmandu Airport, transfer to domestic airport. Fly to Pokhara. After arrival at Pokhara Airport. you will be greeted and assisted by our representative. After completing your custom formalities. Transfer to Hotel for check-in. Overnight in Pokhara Hotel."
+      },
+      {
+        "day": "Day 2",
+        "title": "Pokhara – Ghandruk (Drive)",
+        "detail": "After breakfast, Drive to Ghandruk (57 km,2 hrs). Ghandruk is famous for its history, customs, and rituals of the Gurung people, terraced fields, rhododendron forests, and stunning views of the Annapurna mountain range, Dhaulagiri and Machhapuchhre (Fishtail). Overnight on Guest house in Ghandruk (Camp stay: Subject to availability)."
+      },
+      {
+        "day": "Day 3",
+        "title": "Ghandruk-Pokhara (Drive)",
+        "detail": "After breakfast, drive to Pokhara. Visit Devi's Fall, Gupteshwor Mahadev Cave, boating on Fewa Lake to visit Tal Barahi Temple, and Bindavasini Temple. Rest of the day free for leisure. Overnight stay at Pokhara Hotel."
+      },
+      {
+        "day": "Day 4",
+        "title": "Pokhara – Kathmandu (Fly)",
+        "detail": "After breakfast, transfer to Pokhara Airport for your scenic flight to Kathmandu. Upon arrival, transfer to the hotel and check in. Later, proceed for sightseeing tour covering Guhyeswari Temple (Shakti Peeth), Pashupatinath Temple, Jalanarayan Temple (Sleeping Vishnu), and Swoyambhunath Stupa (Monkey Temple). Overnight stay at hotel in Kathmandu."
+      },
+      {
+        "day": "Day 5",
+        "title": "Departure",
+        "detail": "After breakfast, transfer to Tribhuvan International airport for your onward journey with beautiful memories of Nepal."
+      }
+    ]
+  },
+  "nepal9": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Gorakhpur- Bhairahawa",
+        "detail": "Pickup from Gorakhpur Airport/Railway station Drive to Lumbini (125 km, 3-4 hours). Visit MayaDevi Temple (Birthplace of Gautam Buddha), Pushkarini Pond & Ashoka Pillar. Overnight in Bhairahawa."
+      },
+      {
+        "day": "Day 2",
+        "title": "Bhairahawa-Pokhara (By Flight)",
+        "detail": "Fly to Pokhara. Visit: Taal Barahi Temple via boat ride, Gupteshwor Mahadev, Devi’s Fall & Bindavasini Temple. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 3",
+        "title": "Pokhara-Chitwan",
+        "detail": "Drive to Chitwan (142 km, 4 hours). Evening sunset view & Tharu cultural show. Overnight In Chitwan."
+      },
+      {
+        "day": "Day 4",
+        "title": "Chitwan National Park",
+        "detail": "Today’s highlights: Elephant/ Jeep Safari, Canoeing in Rapti river. Jungle walk & Elephant breeding center."
+      },
+      {
+        "day": "Day 5",
+        "title": "Chitwan- Kathmandu",
+        "detail": "Morning: Bird watching Drive to Kathmandu (150 km, 6 hours). Enroute visit: Manakamana Devi Temple By cable car. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 6",
+        "title": "Kathmandu Sightseeing",
+        "detail": "Highlights: Pashupatinath Temple, Boudhhanath stupa (Largest spherical shrine), Jalanarayan temple (sleeping Vishnu in pond), Swayambhunath Stupa (The Monkey Temple). Overnight In Kathmandu."
+      },
+      {
+        "day": "Day 7",
+        "title": "Bhaktapur Sightseeing",
+        "detail": "Highlights: Bhaktapur Durbar Square (UNESCO world heritage) & Doleshwor Mahadev (Head of Kedarnath). Evening is free to explore local culture. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 8",
+        "title": "Kathmandu- Janakpur (By Flight)",
+        "detail": "Fly to Janakpur. Visit: Janaki temple, Vivah Mandap, Ganga Sagar, Ram Mandir, Dhanushdham & Explore Mithila culture. Overnight in Janakpur."
+      },
+      {
+        "day": "Day 9",
+        "title": "Janakpur – Darbhanga (Departure)",
+        "detail": "Drive to Darbhanga (79 km, 3 hours). Drop at the Airport/ Railway station."
+      }
+    ]
+  },
+  "nagarkot": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu Arrival – Nagarkot",
+        "detail": "Arrive at Kathmandu and transfer to Nagarkot for the sunset view. Enroute: Bhaktapur Durbar Square."
+      },
+      {
+        "day": "Day 2",
+        "title": "Nagarkot- Chandragiri",
+        "detail": "Early sunrise view from Nagarkot and Drive to Chandragiri Hills. Visit Temple of Baleshwar Mahadev by cable car. Also Visit Swayambhunath stupa and Jalanarayan Temple."
+      },
+      {
+        "day": "Day 3",
+        "title": "Departure",
+        "detail": "Visit Pashupatinath Temple & Guhyeswari Temple. Later drop at the airport for the final departure."
+      }
+    ]
+  },
+  "halesi": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu Arrival",
+        "detail": "Arrive at Tribhuvan International airport. Complete custom and drive towards hotel for check in. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu – Halesi Mahadev (Distance: 280 km | Drive: 8–9 hours)",
+        "detail": "Early morning departure from Kathmandu by private vehicle. Drive via Dhulikhel – Sindhuli – Ghurmi – Halesi, enjoying scenic hills, rivers, and local villages. Overnight in Halesi."
+      },
+      {
+        "day": "Day 3",
+        "title": "Halesi Mahadev – Local Exploration – Return toward Kathmandu",
+        "detail": "Early morning: Arrival at Halesi Mahadev Temple, one of the most sacred pilgrimage sites for Hindus, Buddhists, and Kirats. Ritual bath, puja, and darshan at the temple. Visit nearby sacred caves and surrounding viewpoints. Breakfast at the hotel. Begin return journey toward Kathmandu. Overnight stay at hotel in Kathmandu."
+      },
+      {
+        "day": "Day 4",
+        "title": "Kathmandu – Departure",
+        "detail": "Breakfast at the hotel. Visit Pashupatinath Temple & Guhyeswari Temple. Transfer to airport for final departure. Tour ends with spiritual fulfillment and cherished memories."
+      }
+    ]
+  },
+  "bardia": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrive at Kathmandu",
+        "detail": "Upon arrival at Kathmandu Airport, you will be greeted and assisted by our Representative.  After completing your custom formalities. Then transfer to the hotel for check-in. Later visit, Kathmandu Durbar square & Swoyambhunath stupa. Overnight in Kathmandu Hotel."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu-Nepalgunj (fly)- Bardia (Drive)",
+        "detail": "Morning after breakfast, fly to Nepalgunj and drive to the hotel. Scenic drive from Nepalgunj airport to Bardia National Park (Thakudwara), Arrive in the lodge sometime today. In the afternoon, discover Tharu life and culture with a guided walk from the lodge through neighboring villages and farmland."
+      },
+      {
+        "day": "Day 3",
+        "title": "Explore Bardia",
+        "detail": "Full day guided Jungle Walk taking in various areas in the park and targeting different species. Packed lunch included."
+      },
+      {
+        "day": "Day 4",
+        "title": "Explore Bardia",
+        "detail": "Full day Guided Jeep Safari, visiting areas of the park you didn't reach during the jungle walk."
+      },
+      {
+        "day": "Day 5",
+        "title": "Explore Bardia",
+        "detail": "Full day jeep safari or the Jungle walk as per your choice"
+      },
+      {
+        "day": "Day 6",
+        "title": "Explore Bardia",
+        "detail": "Full day Rafting from Karnali Chisapani in slow stream nearby Bardia National Park as Canoeing program is not available. Overnight in Bardia."
+      },
+      {
+        "day": "Day 7",
+        "title": "Bardiya-Nepalgunj (Drive)- Kathmandu (Fly)",
+        "detail": "Early morning bird watching walk outside the park followed by free time to relax or explore the surrounding village. After breakfast, drive to Nepalgunj and take a flight back to Kathmandu. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 8",
+        "title": "Departure",
+        "detail": "After breakfast, head towards the international airport for the final departure."
+      }
+    ]
+  },
+  "damodar_heli": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu (Arrival)",
+        "detail": "Arrive at Tribhuvan International airport. Complete custom formalities. Check into the hotel. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu- Pokhara (Drive)",
+        "detail": "Drive to Pokhara (210 km, 7 hours). Enroute: Manakamana Devi Temple via Cable car. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 3",
+        "title": "Pokhara-Jomsom (Fly)-Muktinath (Drive)-Jomsom",
+        "detail": "Fly to Jomsom (25 mins), Drive to Muktinath Temple by Jeep. Muktinath is the god of Salvation. Have a holy bath at 108 waterspouts, worship and have a darshan. Drive back to Jomsom. Overnight in Jomsom."
+      },
+      {
+        "day": "Day 4",
+        "title": "Damodar Kunda -Jomsom (Heli)-Pokhara (Flight)",
+        "detail": "Prepare for the helicopter ride to Damodar Kunda. Fly To Damodar Kunda by chartered helicopter (3 people in 1 helicopter). Take a dip in the pond, complete rituals and fly back to Jomsom by heli and take a flight to Pokhara. Later Visit: Taal Barahi Temple via boat ride, Gupteshwor Mahadev, Devi’s Fall & Bindavasini Temple. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 5",
+        "title": "Pokhara-Kathmandu (Fly) & Sightseeing",
+        "detail": "Fly to Kathmandu. Visit: Pashupatinath Temple, Boudhhanath stupa (Largest spherical shrine), Jalanarayan temple (sleeping Vishnu in pond), Swayambhunath Stupa (The Monkey Temple). Overnight In Kathmandu."
+      },
+      {
+        "day": "Day 6",
+        "title": "Kathmandu (Departure)",
+        "detail": "Drive to International airport for the final departure."
+      }
+    ]
+  },
+  "damodar_trek": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival Kathmandu- Pokhara (Fly)",
+        "detail": "Arrive at Kathmandu. Complete custom and meet with our representatives. Then Transfer to Domestic terminal to take a flight to Pokhara. Arrive at Pokhara. Check into the hotel. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 2",
+        "title": "Pokhara – Jomsom (Drive) (160 km 5/6 hrs)",
+        "detail": "After breakfast, Visit: Devis Falls, Gupteshwor Mahadev Cave, Boating on Fewa Lake to visit Taal Barahi Temple and Bindavasini Temple. Later drive to Jomsom (a Mix of blacktop and offroad). En route to Galeshwor Dham. After reaching Jomsom transfer to the hotel. Overnight in Jomsom."
+      },
+      {
+        "day": "Day 3",
+        "title": "Jomsom-Muktinath-Ghara",
+        "detail": "Early morning: Drive to Muktinath station (about 20 km, 1 hr. drive). Get off from the vehicle and walk (30/40 mins) to Muktinath Temple or You can take a pony ride.  Arrive at the Temple. Muktinath is the God of Salvation. It holds great significance for all spiritual people in the south Asian subcontinent. Have darshan and worship, walk back to Jeep station and continue drive towards Ghara (a peaceful village where you rest before your biggest challenge) via Tsarang (Home to Monasteries and stone walls). Overnight in Ghara."
+      },
+      {
+        "day": "Day 4",
+        "title": "Ghara- Hemathati-Damodar Kunda (4,870-5400 m).",
+        "detail": "Drive towards Hemathati and Begin the journey towards the sacred Damodar Kunda by horseback and trekking (6-8 hours). Explore the sacred lakes, perform prayers and religious rituals, and enjoy the peaceful surroundings. Overnight in Ashram at Damodar Kunda."
+      },
+      {
+        "day": "Day 5",
+        "title": "Damodar Kunda- Hemathati-Tsarang (3560)",
+        "detail": "Return to Hemathati and Drive back to Tsarang (5-7 hours) and Arrive at Tsarang and explore the village, its historic monastery and traditional architecture. Overnight in Tsarang."
+      },
+      {
+        "day": "Day 6",
+        "title": "Tsarang-Pokhara",
+        "detail": "Drive back to Jomsom and Travel through the beautiful Mustang landscape, passing traditional villages and the Kali Gandaki Valley and Continue drive to Pokhara. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 7",
+        "title": "Pokhara – Kathmandu (210 Km 7 hr.)",
+        "detail": "After breakfast, drive to Kathmandu En route visit Manakamana Temple by cable car.  After puja and darshan, we continue to drive to Kathmandu and transfer to a hotel for check-in. Overnight in Kathmandu Hotel."
+      },
+      {
+        "day": "Day 8",
+        "title": "Kathmandu Sightseeing",
+        "detail": "After having breakfast at the hotel drive to visit Pashupatinath Temple, Boudhhanath Stupa, Jalanarayan Temple (Sleeping Vishnu in water), Guhyeshowri Temple (Shakti Peeth). Overnight at a hotel in Kathmandu."
+      },
+      {
+        "day": "Day 9",
+        "title": "Departure",
+        "detail": "After breakfast, Head towards the International Airport for the final Departure."
+      }
+    ],
+    "included": [
+      "04 Night accommodation on Kathmandu and Pokhara on double/triple sharing basis with full board basis. (Breakfast, Lunch & Dinner)",
+      "04 Nights’ accommodation on Mustang region on sharing basis as advised with full board basis. (Breakfast, Lunch & Dinner)",
+      "Private 4-wheeler vehicle equipped with oxygen cylinders",
+      "Diamox",
+      "Upper Mustang Permit fee",
+      "ACAP fee",
+      "Kathmandu- Pokhara Air tickets",
+      "Horse ride fee at available places",
+      "Support and Guidance of sherpa staff"
+    ],
+    "excluded": [
+      "Manakamana Cable Car Fee",
+      "Monuments Entrance Fee",
+      "Anything not mentioned in the inclusion section"
+    ]
+  },
+  "kailash_kyirong": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu-Lhasa (Fly)",
+        "detail": "Pick up the group from Gongga International Airport, Lhasa. Transfer to hotel (3650M). Overnight in Lhasa."
+      },
+      {
+        "day": "Day 2",
+        "title": "Acclimatization in Lhasa",
+        "detail": "Full day acclimatization in Lhasa(3650M). Today you can visit: Sala Temple, Drepung Temple, Norbulingka, and Jokhang Temple. Overnight in Lhasa."
+      },
+      {
+        "day": "Day 3",
+        "title": "Lhasa-Shigatse",
+        "detail": "Drive to Shigatse (270 km, 6 hours). overnight in Shigatse (3850M)."
+      },
+      {
+        "day": "Day 4",
+        "title": "Shigatse-Saga",
+        "detail": "Drive to Saga (450 km, 7-8 hours) and stay overnight in Saga. (4510M)."
+      },
+      {
+        "day": "Day 5",
+        "title": "Saga-Mansarovar",
+        "detail": "Drive to Manasarovar, stay overnight at Manasarovar (4500M) or Hore town (4560M) near Manasarovar. Overnight in Mansarovar."
+      },
+      {
+        "day": "Day 6",
+        "title": "Mansarovar-Darchen",
+        "detail": "Manasarovar parikrama by environmental bus and head to Darchen. Stay overnight in Darchen (4560M)."
+      },
+      {
+        "day": "Day 7",
+        "title": "Darchen-Diraphuk",
+        "detail": "Drive to Yam Dwar (12KM from Darchen) and start to trek (12 km) to Dirapuk. Stay overnight at Dirapuk(4765M)."
+      },
+      {
+        "day": "Day 8",
+        "title": "Diraphuk-ZuthulPhuk",
+        "detail": "Continue Parikrama. Trek to Zuthul-Puk after passing Drolma la Pass (5610M). Below the Drolma la is the Gauri Kund. Stay overnight at Zuthul-Puk."
+      },
+      {
+        "day": "Day 9",
+        "title": "Zuthulphuk-Saga",
+        "detail": "Trek to near Darchen. Get in the vehicle and drive towards Saga. Stay overnight at Saga (4510M)."
+      },
+      {
+        "day": "Day 10",
+        "title": "Saga-Kyirong",
+        "detail": "Drive to Kyirong (about 105 km, 5 hours). Overnight in Kyirong."
+      },
+      {
+        "day": "Day 11",
+        "title": "Kyirong-Kathmandu",
+        "detail": "Drive to Rasuwagadhi border (40 km, 1 hour) Complete custom at the border. Drive to Kathmandu (156 km, 8 hrs). Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 12",
+        "title": "Kathmandu (Departure)",
+        "detail": "Drive to Tribhuvan International airport for the final departure."
+      }
+    ],
+    "included": [
+      "02 night’s accommodation in Kathmandu with all vegetarian meals (North/South Indian Food)",
+      "10 nights’ accommodation in Tibet with (North/South Indian Food)",
+      "All sightseeing & Transfers mentioned in the program by A/C vehicle",
+      "All equipment including oxygen cylinders, each vehicle oxygen pillow",
+      "Tibet Visa & Permit Fee",
+      "Services of an English-speaking guide in Tibet",
+      "Services of Sherpa staffs",
+      "Vegetarian hygienic meals, tea, coffee, milk every morning on Tibet   side, High altitude medicine",
+      "Down Jacket, Duffle bag & Bag pack"
+    ],
+    "excluded": [
+      "Any extra nights in hotels or guest house due to no flight operation because of bad weather conditions, strikes, natural calamities or any other unforeseeable reasons which are beyond our control",
+      "Travel Insurance",
+      "Yak/porters for personal use",
+      "Rescue, evacuation charge or any travel insurance",
+      "Extra cost because of separation from the main group or any kind of serious health condition",
+      "Flight or any costs To & From Kathmandu from your destination/ home town",
+      "Any other services which are not mentioned in inclusion section"
+    ]
+  },
+  "kailash_lhasa_ebc": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu – Lhasa (Flight)",
+        "detail": "After breakfast, transfer to Tribhuvan International Airport, Kathmandu, for your flight to Lhasa, the capital of Tibet. Enjoy spectacular aerial views of the Himalayan mountain range, weather permitting. Upon arrival at Lhasa Gonggar Airport, meet your Tibetan representative and transfer to your hotel. Check in and take adequate rest to acclimatize to the high altitude. The remainder of the day is free for relaxation. Avoid strenuous activities and drink plenty of water. Overnight: Hotel in Lhasa."
+      },
+      {
+        "day": "Day 2",
+        "title": "Lhasa Sightseeing – Potala Palace, Jokhang Temple & Barkhor Street",
+        "detail": "After breakfast, proceed for a full-day sightseeing tour of Lhasa. Potala Palace: Visit the magnificent former winter residence of the Dalai Lama, an iconic landmark of Tibet known for its impressive architecture, religious significance and panoramic views of Lhasa. Jokhang Temple: Explore one of the most sacred Buddhist temples in Tibet, attracting pilgrims from across the Tibetan Plateau. Barkhor Street: Walk around the traditional market and pilgrimage circuit surrounding Jokhang Temple. Experience Tibetan culture, local handicrafts, traditional shops and the spiritual atmosphere of the old city. Return to your hotel after sightseeing. Overnight: Hotel in Lhasa."
+      },
+      {
+        "day": "Day 3",
+        "title": "Lhasa Sightseeing – Drepung & Sera Monasteries",
+        "detail": "After breakfast, continue exploring the cultural and spiritual heritage of Lhasa. Drepung Monastery: Visit one of the largest and most historically significant monasteries in Tibet, once home to thousands of Buddhist monks. Sera Monastery: Explore this renowned monastery, particularly famous for its traditional monk debates, where monks engage in lively discussions on Buddhist philosophy. Return to your hotel. Spend the evening relaxing and preparing for the overland journey ahead. Overnight: Hotel in Lhasa."
+      },
+      {
+        "day": "Day 4",
+        "title": "Lhasa – Gyantse – Shigatse (Approx. 360 km)",
+        "detail": "After breakfast, begin your scenic drive towards Shigatse via Gyantse. En route, enjoy spectacular views of the Tibetan Plateau, beautiful mountain landscapes and traditional Tibetan villages. Visit Yamdrok Lake, one of Tibet's most beautiful turquoise lakes, subject to the route and sightseeing schedule. Continue towards Gyantse, where you can visit the famous Pelkor Chode Monastery and the historic Kumbum Stupa, subject to time and access. Proceed to Shigatse, the second-largest city in Tibet. Upon arrival, check in at your hotel and relax. Overnight: Hotel in Shigatse."
+      },
+      {
+        "day": "Day 5",
+        "title": "Shigatse – Everest Base Camp (Approx. 350 km | 6–7 Hours)",
+        "detail": "After breakfast, drive towards Everest Base Camp through the magnificent landscapes of the Tibetan Plateau. Enjoy breathtaking views of the Himalayan mountain range, traditional Tibetan settlements and spectacular high-altitude scenery. The journey offers opportunities to experience the unique beauty of the Everest region from the Tibetan side. Upon reaching Everest Base Camp (EBC), enjoy the incredible views of Mount Everest (Mount Qomolangma), weather permitting. Spend some time appreciating the magnificent surroundings and capturing memorable photographs. Overnight: Guesthouse near Everest Base Camp."
+      },
+      {
+        "day": "Day 6",
+        "title": "Everest Base Camp – Saga (Approx. 450 km | 6–7 Hours)",
+        "detail": "After breakfast, depart from Everest Base Camp and continue your journey towards Saga. Drive through the vast Tibetan Plateau, passing remote settlements, rugged mountain landscapes and expansive high-altitude valleys. Enjoy the spectacular natural scenery along the way. Arrive in Saga, a small town serving as an important stopover for pilgrims travelling towards Mount Kailash and Lake Mansarovar. Check in at your hotel and rest. Overnight: Hotel in Saga."
+      },
+      {
+        "day": "Day 7",
+        "title": "Saga – Lake Mansarovar (Approx. 450 km | 5–6 Hours)",
+        "detail": "After breakfast, begin your drive towards the sacred Lake Mansarovar. Enjoy the beautiful landscapes of western Tibet, with panoramic views of snow-capped mountains and vast open plains. As you approach the Mansarovar region, witness the magnificent scenery of the holy lake and the distant views of Mount Kailash, weather permitting. Upon arrival at Lake Mansarovar, experience the peaceful and spiritual atmosphere of this sacred destination. Spend time enjoying the surroundings and participating in religious activities as permitted. Overnight: Guesthouse near Lake Mansarovar."
+      },
+      {
+        "day": "Day 8",
+        "title": "Full Moon Puja at Lake Mansarovar – Drive to Darchen (Approx. 40 km)",
+        "detail": "Begin the day with the auspicious Full Moon Puja at the holy Lake Mansarovar. Spend time performing prayers, meditation and other religious rituals along the lakeshore. Pilgrims can experience the spiritual significance and peaceful environment of this sacred lake. After completing the puja and religious activities, proceed towards Darchen, the base town for the sacred Mount Kailash Parikrama (Kora). Upon arrival, check in at your accommodation and prepare for the challenging three-day Kailash Parikrama. Overnight: Hotel in Darchen."
+      },
+      {
+        "day": "Day 9",
+        "title": "Darchen – Yam Dwar – Dirapuk (Approx. 7 km by Bus + 18 km Trek)",
+        "detail": "After breakfast, proceed towards Yam Dwar, also known as the Gateway of Salvation, the traditional starting point of the Mount Kailash Parikrama. Perform prayers and seek blessings before beginning the sacred circumambulation of Mount Kailash. From Yam Dwar, begin your trek towards Dirapuk along the beautiful yet challenging trail. Enjoy spectacular views of Mount Kailash, particularly its magnificent northern face, as you approach Dirapuk. Upon reaching Dirapuk, check in at the local guesthouse and rest. Overnight: Guesthouse in Dirapuk."
+      },
+      {
+        "day": "Day 10",
+        "title": "Dirapuk – Dolma La Pass – Zutulphuk (Approx. 18 km Trek)",
+        "detail": "This is the most challenging and spiritually significant day of the Kailash Parikrama. Start early in the morning and begin the gradual ascent towards Dolma La Pass (approximately 5,630 metres), the highest point of the entire Parikrama. The trail is physically demanding due to the steep ascent, high altitude and rugged terrain. Along the way, you will pass the sacred Gauri Kund, also known as the Lake of Compassion, subject to trail conditions and visibility. After reaching Dolma La Pass, descend carefully towards Zutulphuk. The descent can be challenging, so proceed slowly and follow the guidance of your local support team. Upon arrival at Zutulphuk, check in at the guesthouse and rest after this demanding day. Overnight: Guesthouse in Zutulphuk."
+      },
+      {
+        "day": "Day 11",
+        "title": "Zutulphuk – Darchen (Approx. 9 km Trek)",
+        "detail": "After breakfast, begin the final stretch of the Mount Kailash Parikrama. The trail from Zutulphuk towards Darchen is relatively easier compared to the previous day, passing through beautiful valleys and scenic landscapes. Upon completing the final section, you will reach Darchen, marking the successful completion of the sacred three-day Mount Kailash Parikrama. Return to your hotel, relax and celebrate this spiritual achievement. Overnight: Hotel in Darchen."
+      },
+      {
+        "day": "Day 12",
+        "title": "Darchen – Saga (Approx. 385 km | 7–8 Hours)",
+        "detail": "After breakfast, depart from Darchen and drive towards Saga. Retrace your route across the spectacular Tibetan Plateau, enjoying the beautiful mountain scenery, open landscapes and traditional Tibetan settlements along the way. Upon arrival in Saga, check in at your hotel and relax after the long journey. Overnight: Hotel in Saga."
+      },
+      {
+        "day": "Day 13",
+        "title": "Saga – Kerung (Approx. 155 km | 4–5 Hours)",
+        "detail": "After breakfast, continue your journey towards Kerung, the Tibetan town near the Nepal–China border. Enjoy the changing landscapes as you gradually descend from the high-altitude Tibetan Plateau towards the Himalayan border region. Upon arrival in Kerung, check in at your hotel. Spend the rest of the day relaxing and preparing for the border crossing into Nepal. Overnight: Hotel in Kerung."
+      },
+      {
+        "day": "Day 14",
+        "title": "Kerung – Nepal",
+        "detail": "After breakfast, drive from Kerung towards the Nepal–China border and continue drive towards Kathmandu. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 15",
+        "title": "Departure",
+        "detail": "Drive towards International airport for the final departure."
+      }
+    ]
+  },
+  "kailash_heli": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu Arrival - Take Visa -Evening Shopping",
+        "detail": "Upon arrival at Kathmandu Airport, you will be greeted and assisted by our representative. After completing your custom formalities, transfer to hotel for check-in. Then take a visa for Kailash Mansarovar. Evening is free for shopping. Overnight stay in Kathmandu Hotel."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu Sightseeing – Nepalgunj (Fly)",
+        "detail": "After Breakfast visit, Pashupatinath Temple, Guheshowri Temple (Shakti Peeth), Swoyambhunath Stupa (Monkey Temple) & Jalanarayan Temple (Sleeping Vishnu in the Water). Then drop to domestic airport to catch the flight of Nepalgunj. Overnight hotel in Nepalgunj."
+      },
+      {
+        "day": "Day 3",
+        "title": "Nepalgunj-Simikot (Fly)-Hilsa (Heli)-Taklakot (Drive)",
+        "detail": "Fly to Simikot (50 minutes) by aircraft. Fly (25 minutes) to Hilsa (3700m) by helicopter and drive (45 mins -1 hour) to Taklakot (3900 m). Overnight at Taklakot Hotel."
+      },
+      {
+        "day": "Day 4",
+        "title": "Taklakot (Rest Day)",
+        "detail": "This day is free for Acclimatization. You can walk around the city. Overnight at Taklakot hotel."
+      },
+      {
+        "day": "Day 5",
+        "title": "Taklakot-Mansarovar (4590 m)",
+        "detail": "Drive 2-3 hours to Lake Mansarovar. Start Parikrama of Mansarovar (105 Km) by vehicle. Later have a Holy Bath, Puja etc. Overnight at Mansarovar."
+      },
+      {
+        "day": "Day 6",
+        "title": "Mansarovar to Darchen.",
+        "detail": "Drive (35 km, 1 hour) to Darchen and visit Astha path (Optional: self). Overnight in Darchen."
+      },
+      {
+        "day": "Day 7",
+        "title": "Darchen- Yamdwar- Deraphuk (4890M)",
+        "detail": "Drive (7-8 km,20 mins) to Yamdwar and Trek (12 km, 7-8 hrs. to Deraphuk. Overnight in hotel at Deraphuk."
+      },
+      {
+        "day": "Day 8",
+        "title": "Zuthulphuk (4670M)",
+        "detail": "Today is the toughest day of entire yatra. Yatris need to trek about 22 km which covers initially 6 km uphill, later 6 km downhill and followed by 10 km plain road, total of 10-11 hours crossing through Dolma la Pass (5630M) and Gaurikund. Overnight in Guesthouse at Zuthulphuk."
+      },
+      {
+        "day": "Day 9",
+        "title": "Zuthulphuk-Darchen-Taklakot-Hilsa",
+        "detail": "After short Trek (8 km, 3 hrs.) and reach to the point where the coach will be waiting and we will drive to Darchen (3 km) and merge with other members waiting at Darchen and drive to Taklakot and Drive back to Hilsa. Overnight in Hilsa."
+      },
+      {
+        "day": "Day 10",
+        "title": "Hilsa–Simikot- Nepalgunj(fly)- Kathmandu (Fly)",
+        "detail": "Take a morning Flight to Simikot from Hilsa (Heli). Later fly to Nepalgunj and fly to Kathmandu via connecting flight. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 11",
+        "title": "Kathmandu (Departure)",
+        "detail": "After breakfast, drive to Tribhuvan International airport for the final departure."
+      }
+    ],
+    "included": [
+      "10 Nights’ accommodations as mentioned in the Itinerary",
+      "Only veg meals will be available",
+      "All internal Flights tickets (Nepalgunj – Simikot- Nepalgunj)",
+      "Simikot – Hilsa – Simikot by Helicopter",
+      "All sightseeing mentioned in the program by    A/C vehicle",
+      "All equipment including oxygen cylinders, each vehicle oxygen pillow",
+      "Chinese Visa & Permit Fee",
+      "Services of an English-speaking guide in Tibet",
+      "Services of Sherpa staffs with kitchen   equipment",
+      "Vegetarian hygienic meals, tea, coffee, etc. every morning on Tibet side, High altitude medicine (Diamox)",
+      "Down Jacket, Duffle bag & backpack"
+    ],
+    "excluded": [
+      "Any additional nights beyond 6 nights on Tibet and 4 nights in Nepal side for any reason, will be charged separately and must be paid by the guests to the guide/hotel at the spot",
+      "Travel Insurance (Mandatory), Rescue and Evacuation charge",
+      "Pony/porters for personal use which will cost 4000 yuan (approximately INR: 60000)",
+      "Darchen / Mansarovar Stay Supplement: Guests choosing to stay in Darchen instead of standard Parikrama guesthouses, or opting for Darchen/Taklakot instead of Mansarovar, must pay the additional hotel and accommodation costs (approximately INR 2100 per person per night). Any extra charges must be settled directly on the spot",
+      "Visit to Astha path will cost (approx. INR 7500-10500) directly payable to the Chinese Guide",
+      "If the condition arises to use express visa services due to the delays in issuance of permit or visa approval of the group (In less than 10 working days before the departure date), additional fee of INR 3600 will have to be borne by all the clients in the group",
+      "Extra cost because of separation from the main group or any kind of serious health conditions",
+      "Any other services which are not mentioned in inclusion section"
+    ]
+  },
+  "damodar_heli_pokhara": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu (Arrival)",
+        "detail": "Arrive at Tribhuvan International airport. Complete custom formalities. Check into the hotel. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu- Pokhara",
+        "detail": "Drive to Pokhara (210 km, 7 hours). Enroute: Manakamana Devi Temple via Cable car. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 3",
+        "title": "Pokhara-Damodar Kund (By Helicopter)",
+        "detail": "Fly To Damodar Kund by chartered helicopter. Fly back to Pokhara. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 4",
+        "title": "Pokhara Sightseeing-Kathmandu (Fly)",
+        "detail": "Visit: Taal Barahi Temple via boat ride, Gupteshwor Mahadev, Devi’s Fall & Bindavasini Temple. Fly to Kathmandu. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 5",
+        "title": "Kathmandu Sightseeing",
+        "detail": "Visit: Pashupatinath Temple, Boudhhanath stupa (Largest spherical shrine), Jalanarayan temple (sleeping Vishnu in pond), Swayambhunath Stupa (The Monkey Temple). Overnight In Kathmandu."
+      },
+      {
+        "day": "Day 6",
+        "title": "Kathmandu (Departure)",
+        "detail": "Drive to International airport for the final departure."
+      }
+    ]
+  },
+  "ebc": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Kathmandu Arrival",
+        "detail": "Arrive at Airport, Kathmandu. Prepare for the trek and overnight in Kathmandu."
+      },
+      {
+        "day": "Day 2",
+        "title": "Fly to Lukla & Trek to Phakding (2652m)",
+        "detail": "Have breakfast & Head towards Domestic airport to catch the 30 min flight to Lukla (2840m) & Easy trek to Phakding (2,652m, 3-4 hrs.) walk. Overnight in Guest house or lodge."
+      },
+      {
+        "day": "Day 3",
+        "title": "Trek to Namche Bazaar (3,440m)",
+        "detail": "Walk along Dudh Koshi River, cross suspension bridges (6-7 hrs.) Enter Sagarmatha National Park. Overnight in Namche Bazaar."
+      },
+      {
+        "day": "Day 4",
+        "title": "Acclimatization Day in Namche",
+        "detail": "Short hike to Everest View Hotel for first glimpse of Mt. Everest and surrounding peaks & Sherpa Museum (3-4 hrs. walk) Overnight in Namche Bazaar."
+      },
+      {
+        "day": "Day 5",
+        "title": "Trek to Tengboche (3,860m)",
+        "detail": "Visit Tengboche Monastery (3,867m) or Debuche (3770 m).5-6 hrs. walk. Overnight in Tengboche."
+      },
+      {
+        "day": "Day 6",
+        "title": "Trek to Dingboche (4,410m)",
+        "detail": "Scenic walk through Pangboche (5-6 hrs.) Overnight in Dingboche."
+      },
+      {
+        "day": "Day 7",
+        "title": "Acclimatization Day in Dingboche",
+        "detail": "A second acclimatization day is crucial here. (Optional): Hikes include walking up Nagarjun Hill or towards Chhukung for views of Island Peak (3-4hrs.) walk. Overnight in Dingboche."
+      },
+      {
+        "day": "Day 8",
+        "title": "Trek to Lobuche (4,910m)",
+        "detail": "Trek 5-6 hrs. Overnight in Lobuche."
+      },
+      {
+        "day": "Day 9",
+        "title": "Trek to Gorakshep (5,164m) – Visit Everest Base Camp (5,364m)",
+        "detail": "Highlight Day – visit EBC and return to Gorakshep (7-8 hrs.) walk.Overnight in Gorakshep."
+      },
+      {
+        "day": "Day 10",
+        "title": "Hike to Kala Patthar (5,545m) – Return to Pheriche (4,240m)",
+        "detail": "Sunrise view of Everest from Kala Patthar. (6-7 hrs. walk). Overnight in Pheriche."
+      },
+      {
+        "day": "Day 11",
+        "title": "Trek back to Namche Bazaar",
+        "detail": "Trek 5-6 hrs. to reach Namche Bazar. Overnight in Namche."
+      },
+      {
+        "day": "Day 12",
+        "title": "Trek back to Lukla",
+        "detail": "Trek back 5-6 hrs. Overnight in Lukla."
+      },
+      {
+        "day": "Day 13",
+        "title": "Fly back to Kathmandu",
+        "detail": "Fly back to Kathmandu from Lukla. Free day for rest/shopping. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 14",
+        "title": "Departure from Kathmandu",
+        "detail": "Airport transfer as per flight schedule"
+      }
+    ]
+  },
+  "abc": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival Kathmandu",
+        "detail": "Pickup at Tribhuvan Intl Airport & transfer to the Hotel. Visit Pashupatinath Temple and Guhyeswari Temple (Shaktipeeth). Over Night in Kathmandu"
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu — Drive to Pokhara (private car)",
+        "detail": "Drive to Pokhara (approx. 6–7 hrs.). Enroute: Visit Manakamana Devi Temple (Goddesses of fulfilling wishes) Via Cable car. Check in to the hotel, short lakeside walks, equipment check. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 3",
+        "title": "Pokhara — Drive to Nayapul → Trek to Ulleri (or Hile)",
+        "detail": "Drive to Nayapul (1.5 hours), then start Trek 3–4 hours to Ulleri. Overnight in Ulleri."
+      },
+      {
+        "day": "Day 4",
+        "title": "Ulleri → Ghorepani / Tadapani",
+        "detail": "Trek through rhododendron forest and ascend stone steps to viewpoints. Overnight in Ghorepani."
+      },
+      {
+        "day": "Day 5",
+        "title": "Ghorepani → Poon Hill (optional sunrise) → Ghandruk / Tadapani",
+        "detail": "Early Poon Hill sunrise (optional), then trek toward Ghandruk or Tadapani. Cultural stop at Gurung village (optional). Overnight in Ghandruk."
+      },
+      {
+        "day": "Day 6",
+        "title": "Ghandruk → Chhomrong",
+        "detail": "Trek downhill then into Modi Khola valley — reach Chhomrong (gateway to ABC route). Overnight in Chhomrong."
+      },
+      {
+        "day": "Day 7",
+        "title": "Chhomrong → Dovan",
+        "detail": "Trek up and down through forested valley to Dovan (near Bamboo/Deurali route junction). Overnight in Dovan"
+      },
+      {
+        "day": "Day 8",
+        "title": "Dovan → Deurali",
+        "detail": "Moderate day, short gain; prepare for higher altitude next days. Overnight in Deurali."
+      },
+      {
+        "day": "Day 9",
+        "title": "Deurali → Annapurna Base Camp (ABC)",
+        "detail": "Trek to Machhapuchhre Base then onwards to Annapurna Base Camp (≈4,130 m). Lunch at ABC, panoramic mountain views, return to Deurali or stay night at tent/camp at or near ABC depending on camping plan."
+      },
+      {
+        "day": "Day 10",
+        "title": "ABC → Bamboo / Chhomrong (descent)",
+        "detail": "Begin descent back along the Modi River, overnight at Bamboo/Chhomrong."
+      },
+      {
+        "day": "Day 11",
+        "title": "Chhomrong → Nayapul → Drive to Pokhara-Kathmandu (Fly)",
+        "detail": "Trek to Nayapul. Then drive to Pokhara, and later visit: Taal Barahi Temple by boat ride on Fewa lake, Devi’s Fall, Gupteshwor Mahadev and Bindvasini Temple. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 12",
+        "title": "Kathmandu (Departure)",
+        "detail": "Drop at the airport for the Final departure."
+      }
+    ]
+  },
+  "manaslu": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Pick up from Kathmandu airport and transfer to the hotel",
+        "detail": "Our representative will warmly welcome you at Tribhuvan International Airport and assist you with your luggage before escorting you to the hotel in a private A/C vehicle."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu sightseeing and trek preparation",
+        "detail": "Highlights: Pashupatinath Temple, Boudhhanath stupa (Largest spherical shrine), Jalanarayan temple (sleeping Vishnu in pond), Swayambhunath Stupa (The Monkey Temple). Overnight In Kathmandu."
+      },
+      {
+        "day": "Day 3",
+        "title": "Kathmandu to Jagat (Drive)(1,410 m/4,625 ft)",
+        "detail": "From Kathmandu, you will drive to Jagat, a remote mountain village where your Manaslu Circuit Trek Nepal adventure officially begins. The drive remains relatively smooth until Arughat. From there, the road becomes rougher as you enter the remote mountain region. The final 2–3 hours can be bumpy, but the journey rewards you with impressive views of rivers, waterfalls, traditional villages, and snow-capped mountains along the way."
+      },
+      {
+        "day": "Day 4",
+        "title": "Trek from Jagat to Deng (1,804 m/5,917 ft)",
+        "detail": "The trekking journey begins today. First, we will register the required trekking permits at the police check post before continuing through beautiful, terraced fields. The trail passes Salleri village and then descends towards Sirdibas. From Sirdibas, continue to Phillim and follow the western bank of the Budi Gandaki River. The trail then leads through peaceful rhododendron forests, crosses a bridge over Siyar Khola, and finally reaches Deng for the overnight stay."
+      },
+      {
+        "day": "Day 5",
+        "title": "Deng to Namrung (2,630 m/8,626 ft)",
+        "detail": "From Deng, the trail gradually ascends through beautiful pine, rhododendron, and bamboo forests as you continue deeper into the Manaslu Circuit Trek Nepal route. Along the way, you will pass through small mountain villages such as Bihi and Ghap. After Bihi, you enter the culturally rich Nubri Valley. From Ghap to Namrung, the path becomes steeper and rockier, making this section more challenging but rewarding with impressive mountain and forest scenery."
+      },
+      {
+        "day": "Day 6",
+        "title": "Namrung to Shyala (3,500 m/11,483 ft)",
+        "detail": "Leaving Namrung village, you will continue deeper into the Manaslu Circuit towards Shyala, Mt. Manaslu begins to dominate the skyline, creating one of the most impressive mountain views of the journey. Today, the landscape changes noticeably as the lush green hills gradually give way to drier and more barren alpine terrain. The mountains become much more prominent, with spectacular views of Himalchuli, Ganesh Himal, Siring Himal, Baudha Himal, Manaslu, and Ngadi Chuli accompanying you along the trail."
+      },
+      {
+        "day": "Day 7",
+        "title": "Shyala to Sama Gaon (3,530 m/11,581 ft) via Pun Gyen Gompa (4,700 m/15,420 ft)",
+        "detail": "From Shyala village, you will continue your Manaslu Circuit Trek Nepal journey towards Sama Gaon. Since today’s trekking distance is relatively short, we will take a rewarding side hike to Pungyen Gompa before continuing to the village. After exploring the monastery and enjoying the Himalayan scenery, retrace the trail back to the junction and continue towards Sama Gaon, one of the most important settlements on the Manaslu Circuit Trek."
+      },
+      {
+        "day": "Day 8",
+        "title": "Acclimatization day- hike to Manaslu Base Camp via Birendra Lake",
+        "detail": "This rest day is essential for reducing the risk of altitude sickness and preparing your body for the higher sections of the Manaslu Circuit Trek. Early morning trek to Manaslu base camp via Birendra Lake and return back to Sama Gaon and spend the rest of the day relaxing and recovering."
+      },
+      {
+        "day": "Day 9",
+        "title": "Sama Gaon to Samdo (3,875 m/12,713 ft)",
+        "detail": "From Sama Gaon, you will continue your Manaslu Circuit Trek journey with a gradual ascent to Samdo village, a Tibetan refugee settlement near the Nepal–Tibet border. Today’s trek is comparatively shorter, giving you plenty of time to rest and recover after reaching Samdo."
+      },
+      {
+        "day": "Day 10",
+        "title": "Samdo to Larke Phedi (Dharamsala) (4,480 m/14,698 ft)",
+        "detail": "From Samdo, you will continue your Manaslu Circuit Trek Nepal journey towards Larke Phedi, the final overnight stop before crossing the challenging Larkya La Pass. As you move closer to Larke Phedi, the landscape becomes more barren and remote. Facilities here are very basic. This overnight stop is important for rest and preparation before the demanding Larkya La Pass crossing the following day."
+      },
+      {
+        "day": "Day 11",
+        "title": "Larke Phedi (Dharmsala) to Bimthang (3,720 m/12,205 ft) via Larkya La Pass (5,106 m/16,752 ft)",
+        "detail": "We begin ascending before the sunrise. Crossing the pass before mid-morning is important to avoid strong winds. Leaving Larke Phedi, we will hike to the edge of a moraine and descend to a small lake. Then follow an unclear path and cross the steep south slope. The trail further descends to four frozen lakes. From this point, you will begin ascending to the top of the pass. Enjoy a beautiful sunrise and mountain views. Then walk downhill from the pass and enter the lush valley. You will spend a night in Bimthang village."
+      },
+      {
+        "day": "Day 12",
+        "title": "Trek from Bimthang to Tilje (2,300 m/7,546 ft)",
+        "detail": "Leaving Bimthang, you will gradually descend through lush forests, peaceful valleys, and small mountain settlements. The trail crosses several rivers and streams as you make your way toward Tilje. This marks the successful completion of Manaslu circuit."
+      },
+      {
+        "day": "Day 13",
+        "title": "Drive back to Kathmandu (1,324 m/4,344 ft) via Besi Sahar",
+        "detail": "Take a early breakfast, drive to Besi Sahar via a 4-wheeler vehicle. From Besi Sahar, Change the vehicle to a private A/C vehicle and return to Kathmandu."
+      },
+      {
+        "day": "Day 14",
+        "title": "Departure",
+        "detail": "After breakfast, head towards international airport for the final departure."
+      }
+    ]
+  },
+  "mardi": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Pick up from Kathmandu airport and transfer to the hotel",
+        "detail": "Our representative will warmly welcome you at Tribhuvan International Airport and assist you with your luggage before escorting you to the hotel in a private A/C vehicle."
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu- Pokhara (210 km. 7 hours)",
+        "detail": "Drive towards Pokhara. Enroute visit: Manakamana Devi Temple by cable Car. Enjoy a lakeside walk in the evening. Overnight in Pokhara."
+      },
+      {
+        "day": "Day 3",
+        "title": "Pokhara to Kande (Drive)-Pitam Deurali (Trek) (2,200 m/7,218 ft)",
+        "detail": "Take a 1-hour drive to Kande and trek 6 km. 5-6 hours to reach Pitam Deurali."
+      },
+      {
+        "day": "Day 4",
+        "title": "Pitam Deurali-Forest Camp (Kokar) (2,550 m/8,366 ft)",
+        "detail": "Trek 5.7 km, 3 hours to reach Forest Camp. The trails goes through dense, remote rhododendron forest and oak forest most of the way. There are no settlements on the way."
+      },
+      {
+        "day": "Day 5",
+        "title": "Forest Camp to Low Camp (2,900 m/9,514 ft)",
+        "detail": "Trek 6.5 km, 3 hours. The trail continues through thick mossy trees and rhododendron jungles. You can see incredible views of Annapurna South peeking through the trees. Low Camp welcomes you with some basic teahouse options and outstanding views of Mt. Fishtail."
+      },
+      {
+        "day": "Day 6",
+        "title": "Low Camp to High Camp (3,585 m/11,762 ft)",
+        "detail": "Trek 8.5 km, 3-4 hours from Low Camp, you hike through a few ridges such as Manjhi Danda and Nangge Danda. Gradually, the dense rhododendron and oak forests thin out, and the trail enters alpine meadows and open grassy landscapes. You will pass by Badal Danda (Middle Camp) on the way. This place is famous for its mountain views. As you continue trekking to High Camp, you will see panoramic views of Annapurna South, Hiunchuli, and Fishtail."
+      },
+      {
+        "day": "Day 7",
+        "title": "Mardi Himal Base Camp (4,500 m/14,764 ft) and return to High Camp",
+        "detail": "Today You will trek total of 11 km,6-7 hours and is the final ascent of this trek. You will start trekking early in the morning around 4:00 AM to 5:00 AM with headlamps. Leaving this early ensures you get to catch a gorgeous sunrise over the Himalayas, which is also the grand finale of the Mardi Himal trek. From High Camp, the trail winds along a high, narrow alpine ridge. You will reach the Upper Viewpoint at 3,800 meters. Many trekkers stop here, but we ascend to the base camp."
+      },
+      {
+        "day": "Day 8",
+        "title": "Descend to Forest Camp (15 km, 6 hours)",
+        "detail": "The trail descends from High Camp to Badal Danda. As the trail further descends, you will re-enter a dense forested area. Retrace your footsteps back to Low Camp. From here, you will further drop down through rhododendron and oak forests to Forest Camp via Low Camp."
+      },
+      {
+        "day": "Day 9",
+        "title": "Walk down to Lwang Ghalel Village (1,460 m/4,790 ft) via Sidhing village",
+        "detail": "Leaving Forest Camp, you will descend through oak and rhododendron forests (9.3 km, 5-6 hours). The trail goes past terraced fields and gradually drops to Sidhing village. From here, you will walk down to Lwang Ghalel village. It is a lovely Gurung village with organic tea gardens. Here, you will find yourself close to mountain culture and community."
+      },
+      {
+        "day": "Day 10",
+        "title": "Travel back to Pokhara (822 m/2,697 ft)",
+        "detail": "Today, you will return to Pokhara. It will be a short drive. You can enjoy beautiful views of mountains, lush hills, and terraces on the way. The remaining day is free in Pokhara, or you can do the sightseeing (Visit to Taal Barahi Temple by boat ride), Devis Falls, Gupteshwor Mahadev Cave & Bindavasini Temple). Unpack and rest. Explore the city and the local markets."
+      },
+      {
+        "day": "Day 11",
+        "title": "Pokhara-Kathmandu (Fly)",
+        "detail": "Take a morning Flight to Kathmandu and later visit: Pashupatinath Temple (Sacred Hindu Temple), Boudhhanath Stupa, Jalanarayan Temple (Sleeping Vishnu in water) & Swayambhunath stupa (The Monkey Temple). Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 12",
+        "title": "Departure",
+        "detail": "After breakfast, drive towards international airport for the final departure."
+      }
+    ]
+  },
+  "langtang": {
+    "itinerary": [
+      {
+        "day": "Day 1",
+        "title": "Arrival in Kathmandu",
+        "detail": "To start the Langtang trek, you will have to come to Nepal. You will be warmly welcomed b"
+      },
+      {
+        "day": "Day 2",
+        "title": "Kathmandu sightseeing",
+        "detail": "Highlights: Pashupatinath Temple, Boudhhanath stupa (Largest spherical shrine), Jalanarayan temple (sleeping Vishnu in pond), Swayambhunath Stupa (The Monkey Temple). Overnight In Kathmandu."
+      },
+      {
+        "day": "Day 3",
+        "title": "Kathmandu- Syabrubesi(1462m) (Drive)",
+        "detail": "Drive to Syabrubesi early in the morning. Syabrubesi is the starting point of our Langtang trek. It is 80 km north of Kathmandu and will take approximately 8 hours."
+      },
+      {
+        "day": "Day 4",
+        "title": "Trek to Lama Hotel (2500m) 6 hours.",
+        "detail": "After breakfast, begin your trek from Syabrubesi to Lama Hotel. Cross the suspension bridge over the Langtang River and follow a scenic trail through lush forests, peaceful gorges, and traditional Tamang settlements. After approximately 6 hours of trekking, arrive at Lama Hotel, where you’ll relax and stay overnight."
+      },
+      {
+        "day": "Day 5",
+        "title": "Trek to Langtang valley (3307m)",
+        "detail": "Trek from Lama Hotel to Langtang Village (6 hours), following a scenic trail through forests, traditional settlements, and alpine landscapes. Along the way, enjoy stunning views of Langtang Lirung as you gradually gain altitude. You’ll experience the warm hospitality of the local Tamang community before an overnight stay."
+      },
+      {
+        "day": "Day 6",
+        "title": "Trek to Kyanjin Gompa (3798 meters)",
+        "detail": "After breakfast, continue your trek from Langtang Village to Kyanjin Gompa, passing through alpine meadows, glacial streams, and scenic mountain trails. After approximately 4–6 hours of trekking, arrive at Kyanjin Gompa (3,830 m), a  himalayan village surrounded by breathtaking views of the Langtang peaks. Stay overnight at a local teahouse."
+      },
+      {
+        "day": "Day 7",
+        "title": "Kyangjuma Gompa Exploration and climb Kyanjin Ri",
+        "detail": "Today, hike to Kyanjin Ri, the highest viewpoint of the trek, for breathtaking panoramic views of Langtang Lirung, Dorje Lakpa, Naya Kanga, Kangjal Himal, and surrounding Himalayan peaks. The round-trip hike takes approximately 5–6 hours. After returning to Kyanjin Gompa, spend the evening exploring the village and experiencing the unique Tibetan-influenced culture before an overnight stay."
+      },
+      {
+        "day": "Day 8",
+        "title": "Return to Lama Hotel (2500 meters)",
+        "detail": "After the peaceful night at Kyanjin Gompa, it is time to return to the Lama Hotel. On this day, we will trek back to the Lama Hotel.We will pass Langtang Valley and Ghode Tabela, cross the Langtang Khola, and finally reach the Lama Hotel. It will take us about 7 hours of trekking in the Langtang Valley, and then we will rest for the night at the Lama Hotel."
+      },
+      {
+        "day": "Day 9",
+        "title": "Trek back to Syabrubesi",
+        "detail": "Today marks the final trekking day of the Langtang Trek as you descend from Lama Hotel to Syabrubesi."
+      },
+      {
+        "day": "Day 10",
+        "title": "Drive to Kathmandu",
+        "detail": "Drive back to Kathmandu. Overnight in Kathmandu."
+      },
+      {
+        "day": "Day 11",
+        "title": "Departure",
+        "detail": "Head towards the international airport for the final departure."
+      }
+    ]
+  }
 }
