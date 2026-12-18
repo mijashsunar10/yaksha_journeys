@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { LuArrowRight, LuCalendarCheck, LuDollarSign, LuInbox, LuMountainSnow, LuPlus } from "react-icons/lu";
 import { Card, PageHeader, StatCard, StatusBadge, btnPrimary, btnSecondary } from "@/components/admin/ui";
 import { formatDate, formatUsd } from "@/data/admin";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -36,6 +37,7 @@ function buildMonthlyRevenue(rows: { startDate: Date; paid: number; status: stri
 }
 
 async function OverviewData() {
+  await requireAdminSession();
   const [enquiries, bookings, livePackagesCount] = await Promise.all([
     prisma.enquiry.findMany({ orderBy: { createdAt: "desc" } }),
     prisma.booking.findMany({ orderBy: { startDate: "asc" } }),

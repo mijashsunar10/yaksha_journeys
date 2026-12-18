@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SettingsForm, type AdminSiteSettings } from "@/components/admin/SettingsForm";
 import { PageHeader } from "@/components/admin/ui";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Settings" };
 
 async function SettingsData() {
+  await requireAdminSession();
   const row = await prisma.siteSettings.findUnique({ where: { id: 1 } });
 
   const initial: AdminSiteSettings = row

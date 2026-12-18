@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:static": "node -e \"process.env.STATIC_EXPORT='1';require('child_process').execSync('next build',{stdio:'inherit'})\"",
+    "build:static": "echo \"Static export disabled: it bakes admin data into public HTML. Deploy with deploy-cpanel.sh instead.\" && exit 1",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",

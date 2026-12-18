@@ -4,12 +4,14 @@ import { Suspense } from "react";
 import { LuPlus } from "react-icons/lu";
 import { PackagesTable, type AdminPackageRow } from "@/components/admin/PackagesTable";
 import { PageHeader, btnPrimary } from "@/components/admin/ui";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { toUiCategory } from "@/lib/mappers";
 
 export const metadata: Metadata = { title: "Packages" };
 
 async function PackagesData() {
+  await requireAdminSession();
   const rows = await prisma.package.findMany({
     orderBy: { createdAt: "desc" },
     select: {

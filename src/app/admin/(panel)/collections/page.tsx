@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CollectionsManager, type AdminCollectionRow } from "@/components/admin/CollectionsManager";
 import { PageHeader } from "@/components/admin/ui";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { toUiCategory } from "@/lib/mappers";
 
 export const metadata: Metadata = { title: "Collections" };
 
 async function CollectionsData() {
+  await requireAdminSession();
   const rows = await prisma.collection.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
     include: { _count: { select: { packages: true } } },

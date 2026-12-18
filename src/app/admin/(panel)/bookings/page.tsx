@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingsTable, type AdminBooking } from "@/components/admin/BookingsTable";
 import { PageHeader } from "@/components/admin/ui";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Bookings" };
 
 async function BookingsData() {
+  await requireAdminSession();
   const [rows, pkgs] = await Promise.all([
     prisma.booking.findMany({ orderBy: { createdAt: "desc" } }),
     prisma.package.findMany({

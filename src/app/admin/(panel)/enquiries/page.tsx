@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiriesTable, type AdminEnquiry } from "@/components/admin/EnquiriesTable";
 import { PageHeader } from "@/components/admin/ui";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Enquiries" };
 
 async function EnquiriesData() {
+  await requireAdminSession();
   const rows = await prisma.enquiry.findMany({
     orderBy: { createdAt: "desc" },
   });

@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PackageForm, type AdminPackageData, type CollectionOption } from "@/components/admin/PackageForm";
 import { PageHeader } from "@/components/admin/ui";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { toUiCategory } from "@/lib/mappers";
 
 export const metadata: Metadata = { title: "Edit Package" };
 
 async function EditPackageContent({ params }: { params: Promise<{ slug: string }> }) {
+  await requireAdminSession();
   const { slug } = await params;
   const [pkg, cols] = await Promise.all([
     prisma.package.findUnique({ where: { slug } }),

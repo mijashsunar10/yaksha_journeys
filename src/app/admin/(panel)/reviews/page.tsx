@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ReviewsManager, type AdminReview } from "@/components/admin/ReviewsManager";
 import { PageHeader } from "@/components/admin/ui";
+import { requireAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Reviews" };
 
 async function ReviewsData() {
+  await requireAdminSession();
   const rows = await prisma.review.findMany({
     orderBy: { createdAt: "desc" },
   });
